@@ -1,0 +1,103 @@
+openpi_policy_type: pi05
+device: cuda
+multi_gpu: true
+nproc_per_node: 0
+gpu_id: 0
+seed: 42
+debug: false
+
+mode: offline
+max_updates_total: 50000
+max_epochs: 0
+
+eval_interval: 0
+eval_batches: 200
+eval_fixed_set: true
+eval_seed: 0
+val_num_workers: 0
+
+global_batch_size: 64
+per_device_batch_size: 1
+
+name: insert_hard0801_pi05_libero_base_offline_sft_step50000_stride1
+log_dir: /path/to/exp_nsl/${name}
+checkpoint_dir: ${log_dir}/checkpoint
+log_freq: 16
+save_model_freq: 500
+save_model_start: 0
+save_optimizer_freq: 2000
+async_checkpoint_save: true
+
+use_amp: true
+use_bf16: true
+use_torch_compile: false
+empty_cache_freq: 0
+max_grad_norm: 1.0
+
+num_workers: 4
+pin_memory: true
+
+init_ckpt: /path/to/exp_pi/pi05_libero_base
+openpi_tokenizer_path: /path/to/dataset_tf_pi/paligemma-3b-pt-224/paligemma-3b-pt-224
+load_pretrained_weights: false
+openpi_train_hparam_source: config
+
+wandb:
+  key: null
+  host: https://api.wandb.ai
+  entity: null
+  project: vla-rl
+  run: ${name}_${now:%Y-%m-%d}_${now:%H-%M-%S}
+
+train_vlm: true
+lora: false
+
+action_lr: 5e-5
+action_weight_decay: 0.0
+action_lr_scheduler:
+  first_cycle_steps: 10000000
+  min_lr: 1e-8
+  warmup_steps: 200
+
+vlm_lr: 5e-5
+vlm_weight_decay: 0.0
+vlm_lr_scheduler:
+  first_cycle_steps: 10000000
+  min_lr: 1e-8
+  warmup_steps: 200
+
+horizon_steps: 50
+control_replan_interval: 10
+action_dim: 7
+proprio_dim: 7
+use_wrist: true
+
+num_inference_steps: 10
+gradient_checkpointing: false
+freeze_vision_encoder: false
+
+resume_checkpoint_path: ""
+resume_optimizer: false
+save_optimizer: false
+
+data:
+  finetune:
+    overwrite_stats: piper_stack
+    state_normalization_mode: QUANTILES
+    action_normalization_mode: QUANTILES
+    data_path: /path/to/exp_nsl/insert_hard/rollout_20260801_round_000/
+    stats_data_path: ""
+    proprio_type: poseulerg
+    action_type: poseulerg
+    wrist_key: wrist_image_crop
+    image_key: primary_image_crop
+    state_hist_size: 1
+    min_valid_action: 2
+    min_valid_state: 1
+    force_regenerate_meta: false
+    plot_hist: false
+    decision_stride: 1
+    use_img_aug: true
+    load_rl_meta: false
+    require_rl_meta: false
+    use_gripper_master: true

@@ -1,0 +1,110 @@
+openpi_policy_type: pi0
+device: cuda
+multi_gpu: false
+gpu_id: 0
+seed: 42
+debug: false
+
+mode: offline
+max_updates_total: 25000
+
+eval_interval: 0
+eval_batches: 200
+eval_fixed_set: true
+eval_seed: 0
+val_num_workers: 0
+
+# Empirically safe on our current 80GB smoke-test GPU with original pi0.
+# Use grad accumulation to reach a modest effective batch without risking OOM.
+global_batch_size: 8
+per_device_batch_size: 1
+
+name: piper_spoon_pi0_original_policy_sft
+log_dir: /path/to/exp_pi/${name}
+checkpoint_dir: ${log_dir}/checkpoint
+log_freq: 16
+save_model_freq: 100
+save_model_start: 0
+
+use_amp: true
+use_bf16: true
+use_torch_compile: false
+empty_cache_freq: 10
+max_grad_norm: 1.0
+
+num_workers: 4
+pin_memory: true
+
+# Original pi0 initialization weights. This must point to the LeRobot-style
+# pretrained directory checkpoint (contains config.json + model.safetensors).
+init_ckpt: /path/to/models/lerobot/pi0_libero_base
+# Tokenizer source for original pi0 preprocessing.
+openpi_tokenizer_path: /path/to/dataset_tf_pi/paligemma-3b-pt-224/paligemma-3b-pt-224
+# Keep false so original-pi0 loading never treats tokenizer_path as a checkpoint.
+load_pretrained_weights: false
+
+wandb:
+  key: null
+  host: https://api.wandb.ai
+  entity: null
+  project: vla-rl
+  run: ${name}_${now:%Y-%m-%d}_${now:%H-%M-%S}
+
+train_vlm: true
+lora: false
+
+action_lr: 5e-5
+action_weight_decay: 0.0
+action_lr_scheduler:
+  first_cycle_steps: 10000000
+  min_lr: 1e-8
+  warmup_steps: 200
+
+vlm_lr: 5e-5
+vlm_weight_decay: 0.0
+vlm_lr_scheduler:
+  first_cycle_steps: 10000000
+  min_lr: 1e-8
+  warmup_steps: 200
+
+# Model/infer chunk size. /act returns float32[horizon_steps, action_dim].
+horizon_steps: 50
+# Controller-side contract only. Training and infer code in this repo do not
+# consume this knob; it documents how the downstream controller may consume
+# the returned chunk.
+control_replan_interval: 10
+action_dim: 7
+proprio_dim: 7
+use_wrist: true
+
+num_inference_steps: 10
+gradient_checkpointing: false
+freeze_vision_encoder: false
+
+resume_checkpoint_path: ""
+resume_optimizer: false
+save_optimizer: false
+
+data:
+  finetune:
+    overwrite_stats: piper_stack
+    # Dataset-side normalization modes for original pi0. Supported values:
+    # MEAN_STD, MIN_MAX, QUANTILES, QUANTILE10
+    state_normalization_mode: QUANTILES
+    action_normalization_mode: QUANTILES
+    data_path: /path/to/exp_pi/dsrl_data/dsrl_data/pick_spoon_0411/rollout_20260411_round_000/
+    stats_data_path: /path/to/exp_pi/dsrl_data/dsrl_data/pick_spoon_0411/rollout_20260411_round_000/
+    proprio_type: poseulerg
+    action_type: poseulerg
+    wrist_key: wrist_image_crop
+    image_key: primary_image_crop
+    state_hist_size: 1
+    min_valid_action: 2
+    min_valid_state: 1
+    force_regenerate_meta: false
+    plot_hist: false
+    decision_stride: 16
+    use_img_aug: true
+    load_rl_meta: false
+    require_rl_meta: false
+    use_gripper_master: true

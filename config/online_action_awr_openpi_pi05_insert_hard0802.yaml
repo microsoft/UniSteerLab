@@ -1,0 +1,98 @@
+openpi_policy_type: pi05
+device: cuda
+multi_gpu: false
+nproc_per_node: 0
+gpu_id: 0
+seed: 42
+debug: false
+mode: online
+name: openpi_action_awr_pi05_insert_hard
+log_dir: /path/to/exp_pi/${name}
+checkpoint_dir: ${log_dir}/checkpoint
+# The shared inference agent reads this metadata layout; Action AWR bypasses the noise actor.
+dsrl:
+  predicted_noise_steps: 1
+  noise_expand_mode: repeat_last
+  noise_parameterization: mean_time
+awr:
+  awr_loss_mode: success_label_active_mean
+  gamma: 0.99
+  batch_size: 64
+  actor_lr: 1.0e-05
+  value_lr: 2.0e-05
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_eps: 1.0e-08
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  beta: 0.5
+  weight_clip_min: -20.0
+  weight_clip_max: 20.0
+  max_weight: 20.0
+  entropy_coef: 0.0
+  actor_update_ratio: 1
+  additional_value_update_ratio: 1
+  success_sample_ratio: 0.5
+  success_replay_capacity: 8192
+  failure_replay_capacity: 8192
+  value_hidden_dim: 512
+  value_num_layers: 4
+  value_v_min: 0.0
+  value_v_max: 1.0
+  value_n_bins: 16
+init_ckpt: /path/to/exp_pi/pi05_libero_base
+openpi_tokenizer_path: ${oc.env:OPENPI_TOKENIZER_PATH,google/paligemma-3b-pt-224}
+load_pretrained_weights: false
+openpi_train_hparam_source: config
+train_vlm: false
+lora: false
+action_lr: ${awr.actor_lr}
+action_weight_decay: ${awr.weight_decay}
+action_lr_scheduler:
+  first_cycle_steps: 10000000
+  min_lr: 1.0e-05
+  warmup_steps: 0
+vlm_lr: 5.0e-05
+vlm_weight_decay: 0.0
+horizon_steps: 50
+inference_chunk_size: 50
+control_replan_interval: 10
+action_dim: 7
+proprio_dim: 7
+use_wrist: true
+num_inference_steps: 10
+gradient_checkpointing: false
+freeze_vision_encoder: true
+resume_checkpoint_path: /path/to/exp_nsl/insert_hard0802_round005_pi05_libero_base_offline_sft_step200000_stride1/checkpoint/step47500.pt
+data:
+  finetune:
+    overwrite_stats: piper_stack
+    state_normalization_mode: QUANTILES
+    action_normalization_mode: QUANTILES
+    data_path:
+    - /path/to/exp_nsl/insert_hard0802/rollout_20260802_round_005/
+    stats_data_path: /path/to/exp_nsl/insert_hard0802/rollout_20260802_round_005/
+    proprio_type: poseulerg
+    action_type: poseulerg
+    wrist_key: wrist
+    image_key: primary
+    state_hist_size: 1
+    min_valid_action: 1
+    min_valid_state: 1
+    force_regenerate_meta: false
+    plot_hist: false
+    decision_stride: 10
+    use_img_aug: false
+    load_rl_meta: false
+    require_rl_meta: false
+    use_gripper_master: true
+online_trainer: action_awr
+auto_resume: true
+use_torch_compile: false
+use_amp: true
+use_bf16: true
+wandb: false
+global_batch_size: ${awr.batch_size}
+per_device_batch_size: 4
+num_workers: 0
+eval_interval: 0

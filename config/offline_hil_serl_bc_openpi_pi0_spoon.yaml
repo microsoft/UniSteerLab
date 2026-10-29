@@ -1,0 +1,103 @@
+openpi_policy_type: pi0
+device: cuda
+gpu_id: 0
+seed: 42
+debug: false
+
+mode: offline
+name: openpi_pi0_hil_serl_bc_spoon
+log_dir: /tmp/${name}
+checkpoint_dir: ${log_dir}/checkpoint
+
+use_amp: true
+use_bf16: true
+use_torch_compile: false
+max_grad_norm: 1.0
+
+init_ckpt: /path/to/exp_pi/pi0_libero_base/
+openpi_tokenizer_path: /path/to/dataset_tf_pi/paligemma-3b-pt-224/paligemma-3b-pt-224
+resume_checkpoint_path: ""
+
+train_vlm: false
+lora: false
+
+horizon_steps: 50
+action_dim: 7
+proprio_dim: 7
+use_wrist: true
+num_inference_steps: 10
+gradient_checkpointing: false
+freeze_vision_encoder: true
+
+data:
+  finetune:
+    overwrite_stats: piper_stack
+    state_normalization_mode: QUANTILES
+    action_normalization_mode: QUANTILES
+    data_path: /path/to/exp_pi/dsrl_data/dsrl_data/pick_spoon_0411/rollout_20260411_round_000/
+    stats_data_path: /path/to/exp_pi/dsrl_data/dsrl_data/pick_spoon_0411/rollout_20260411_round_000/
+    proprio_type: poseulerg
+    action_type: poseulerg
+    wrist_key: wrist_image_crop
+    image_key: primary_image_crop
+    state_hist_size: 1
+    min_valid_action: 2
+    min_valid_state: 1
+    force_regenerate_meta: false
+    plot_hist: false
+    decision_stride: 1
+    use_img_aug: false
+    load_rl_meta: false
+    require_rl_meta: false
+    use_gripper_master: true
+
+hil_serl:
+  batch_size: 8
+  replay_capacity: 200000
+  demo_capacity: 200000
+  training_starts: 20
+  cta_ratio: 2
+
+  actor_lr: 3e-4
+  critic_lr: 3e-4
+  alpha_lr: 3e-4
+  max_grad_norm: 1.0
+
+  discount: 0.97
+  tau: 0.005
+  init_temperature: 1e-2
+  reward_bias: 0.0
+  actor_hidden_dims: [256, 256]
+  critic_hidden_dims: [256, 256]
+
+  use_amp: true
+  use_bf16: true
+  use_torch_compile: false
+  train_vlm: false
+  resume_checkpoint_path: ""
+
+hil_serl_bc:
+  pretrain_steps: 20000
+  save_period: 2000
+  checkpoint_dir: /tmp/${name}_ckpt
+  final_checkpoint_tag: bc_final
+
+hil_serl_server:
+  success_reward_tail_ratio: 0.2
+
+  auto_train: false
+  checkpoint_dir: /tmp/${name}_rl_ckpt
+  keep_last_n_checkpoints: 5
+  updates_per_cycle: 1
+
+  image_key: primary_image_crop
+  wrist_key: wrist_image_crop
+  image_extension: jpg
+
+  ckpt_local_prefix: ""
+  ckpt_uri_prefix: ""
+  infer_server_url: ""
+
+  demo_traj_dirs: []
+  offline_demo_prefill_root: ${data.finetune.stats_data_path}
+  offline_demo_prefill_trajs: 30

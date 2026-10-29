@@ -426,3 +426,31 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+
+# UniSteerLab research artifacts and local configuration
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.cache/
+.pytest_cache/
+wandb/
+logs/
+outputs/
+data/
+models/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+.amltconfig
+.vscode/
+job_submission/
+
+# Keep Python research utilities despite the inherited Visual Studio Debug rule.
+!src/debug/
+!src/debug/**

@@ -1,0 +1,167 @@
+openpi_policy_type: pi05
+device: cuda
+multi_gpu: false
+nproc_per_node: 0
+gpu_id: 0
+seed: 42
+debug: false
+
+mode: online
+name: openpi_awr_pi05_sim_value
+log_dir: /path/to/exp_pi/${name}
+checkpoint_dir: ${log_dir}/checkpoint
+
+dsrl_actor_deterministic: false
+dsrl_actor_rollout_temperature: 1.0
+
+# Existing OpenPI noise representation. AWR itself is configured separately below.
+dsrl:
+  predicted_noise_steps: 1
+  noise_expand_mode: repeat_last
+  noise_parameterization: mean_time
+  device: cuda
+  state_dim: 2055
+  pixel_height: 224
+  pixel_width: 224
+  pixel_channels: 6
+  actor_hidden_dims: [512, 512, 512, 512]
+  critic_hidden_dims: [1024, 1024, 1024]
+  cnn_features: [32, 32, 32, 32]
+  cnn_strides: [3, 2, 2, 2]
+  cnn_padding: VALID
+  latent_dim: 50
+  dropout_rate: 0.0
+  use_bottleneck: true
+  encoder_type: small
+  log_std_min: -20.0
+  log_std_max: 2.0
+
+# Matches eai-sim-rl DSRL-AWR. Returns are chunk-level Monte Carlo returns.
+awr:
+  device: cuda
+  actor_distribution: gaussian
+  init_actor_log_std: 0.0
+  gamma: 0.99
+  batch_size: 256
+  actor_lr: 1e-5
+  value_lr: 2e-5
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_eps: 1e-8
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  beta: 0.5
+  weight_clip_min: -20.0
+  weight_clip_max: 20.0
+  max_weight: 20.0
+  entropy_coef: 0.0
+  advantage_clip: 3.0
+  adv_norm_eps: 1e-8
+  actor_update_ratio: 40
+  additional_value_update_ratio: 60
+  success_sample_ratio: 0.5
+  success_replay_capacity: 8192
+  failure_replay_capacity: 8192
+  value_hidden_dim: 512
+  value_num_layers: 4
+  value_v_min: 0.0
+  value_v_max: 1.0
+  value_n_bins: 16
+  save_replay_in_checkpoint: true
+
+awr_server:
+  auto_train: true
+  checkpoint_dir: /path/to/exp_pi/${name}_awr
+  keep_last_n_checkpoints: 5
+  save_checkpoint_after_round: true
+  infer_server_url: http://127.0.0.1:8000
+  ckpt_local_prefix: ""
+  ckpt_uri_prefix: ""
+  image_key: primary
+  wrist_key: wrist
+  human_decision_stride: 10
+  actor_fixed_point_refine_lr: 1e-2
+  actor_lambda_actor_prior: 1e-2
+  actor_lambda_norm: 1e-4
+
+dsrl_inverse_sft:
+  inversion_method: fixed_point
+  fixed_point_iters: 16
+  sample_batch_size: 128
+  refine:
+    enabled: false
+    optimizer: lbfgs
+    refine_steps: 3
+    lr: 0.5
+    lbfgs_inner_iter: 5
+    lbfgs_history: 10
+    reg_type: anchor
+    reg_lambda: 1e-2
+  image_aug:
+    enabled: false
+    mode: sft
+    num_aug_views: 0
+    include_original: true
+    dynamic_aug: false
+    dynamic_aug_buffer_size: 0
+    dynamic_aug_num_samples: 0
+    seed: 42
+    num_workers: 4
+    max_pending_views: 32
+
+init_ckpt: /path/to/exp_pi/pi05_libero_base
+openpi_tokenizer_path: /path/to/dataset_tf_pi/paligemma-3b-pt-224/paligemma-3b-pt-224
+load_pretrained_weights: false
+openpi_train_hparam_source: config
+
+train_vlm: true
+lora: false
+action_lr: 5e-5
+action_weight_decay: 0.0
+action_lr_scheduler:
+  first_cycle_steps: 10000000
+  min_lr: 1e-8
+  warmup_steps: 200
+vlm_lr: 5e-5
+vlm_weight_decay: 0.0
+vlm_lr_scheduler:
+  first_cycle_steps: 10000000
+  min_lr: 1e-8
+  warmup_steps: 200
+
+horizon_steps: 50
+inference_chunk_size: 50
+control_replan_interval: 10
+action_dim: 7
+proprio_dim: 7
+use_wrist: true
+num_inference_steps: 10
+gradient_checkpointing: false
+freeze_vision_encoder: false
+
+resume_checkpoint_path: ""
+resume_optimizer: false
+save_optimizer: false
+
+data:
+  finetune:
+    overwrite_stats: piper_stack
+    state_normalization_mode: QUANTILES
+    action_normalization_mode: QUANTILES
+    data_path:
+      - /path/to/exp_pi/exports/
+    stats_data_path: /path/to/exp_pi/exports/
+    proprio_type: poseulerg
+    action_type: poseulerg
+    wrist_key: wrist
+    image_key: primary
+    state_hist_size: 1
+    min_valid_action: 2
+    min_valid_state: 1
+    force_regenerate_meta: false
+    plot_hist: false
+    decision_stride: 10
+    use_img_aug: true
+    load_rl_meta: false
+    require_rl_meta: false
+    use_gripper_master: true

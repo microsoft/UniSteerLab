@@ -1,0 +1,107 @@
+[project]
+name = "unisteerlab"
+description = "Reinforcement learning for VLA models in simulation and on physical robots"
+dynamic = ["version"]
+authors = [{ name = "MSRA ML Group" }]
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+dependencies = [
+    # Active runtime for the current OpenPI path:
+    # - original pi0 / pi05 infer
+    # - policy SFT
+    # This intentionally excludes the legacy TensorFlow / RLDS stack, which is
+    # not on the active execution path and breaks Python 3.12 uv sync.
+    "lerobot",
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "transformers==5.5.4",
+    "safetensors==0.7.0",
+    "omegaconf==2.3.0",
+    "hydra-core==1.3.2",
+    "loguru==0.7.3",
+    "einops==0.8.2",
+    "numpy==2.2.6",
+    "polars==1.40.1",
+    "matplotlib==3.10.9",
+    "h5py==3.16.0",
+    "scikit-image==0.26.0",
+    "opencv-python==4.13.0.92",
+    "decord==0.6.0",
+    "bitsandbytes==0.49.2",
+    "msgpack==1.1.2",
+    "adlfs==2026.5.0",
+    "pydantic==2.13.4",
+    "requests==2.34.2",
+    "packaging==25.0",
+    "tqdm==4.67.3",
+    "draccus==0.10.0",
+    "gymnasium==1.3.0",
+    "universal-pathlib==0.3.10",
+    "huggingface-hub==1.15.0",
+    "termcolor==3.3.0",
+    "protobuf>=3.20.3,<4.21",
+    "imageio[ffmpeg]",
+    "pillow>=10.0.0,<13.0.0",
+    "flask==3.1.3",
+    "scipy==1.17.1",
+    "wandb>=0.21.0,<1.0.0",
+]
+
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29.5,<7",
+    "typer>=0.15.2",
+    "python-dotenv>=1.1.0",
+    "plotly>=6.0.1",
+    "nbformat>=4.2.0",
+    "kaleido==0.2.1",
+    "p-tqdm>=1.4.2",
+    "pandas>=2.2.3",
+    "kornia>=0.8.0",
+    "opencv-python>=4.11.0.86",
+    "seaborn>=0.13.2",
+    "scikit-image>=0.25.2",
+    "pypdl>=1.5.5",
+    "rerun-sdk>=0.23.1",
+    "expr-tracker>=0.1.5",
+    "umap-learn>=0.5.9.post2",
+]
+test = ["hydra-zen>=0.13.0,<0.14", "pytest>=8.3.4,<9", "scikit-learn>=1.6.1,<2"]
+
+[tool.uv]
+default-groups = ["dev", "test"]
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+lerobot = { git = "https://github.com/huggingface/lerobot.git", rev = "c8ce413d738da15a2eed2d0832315779ea28cbf9" }
+
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.uv-dynamic-versioning]
+fallback-version = "0.0.0"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
+docstring-code-format = true
+quote-style = "double"
+indent-style = "space"
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+force-sort-within-sections = true

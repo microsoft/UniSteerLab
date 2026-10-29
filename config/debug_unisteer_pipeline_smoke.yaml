@@ -1,0 +1,40 @@
+output_dir: /tmp/unisteer_pipeline_smoke
+seed: 7
+num_frames: 8
+image_shape: [3, 224, 224]
+action_dim: 7
+proprio_dim: 7
+noise_action_dim: 32
+
+task_instruction: "insert the star into the target slot"
+rollout_success: false
+
+image_key: primary
+wrist_key: wrist
+human_rl_decision_stride: 2
+
+dsrl:
+  discount: 0.99
+
+dsrl_server:
+  reward_backend: recap_value
+  discount_horizon_steps: 2
+  recap_progress_scale: 0.1
+  recap_max_chunks: 8
+
+reward_server:
+  host: 127.0.0.1
+  port: 0
+  reward_per_decision: -1.0
+
+unisteer_train_server:
+  host: 127.0.0.1
+  port: 0
+
+reward_shaping:
+  reward_mode: delta_progress
+  success_threshold: 0.8
+  min_success_frames: 1
+  success_detection_mode: consecutive
+  success_window_size: 1
+  done_on_success: true
