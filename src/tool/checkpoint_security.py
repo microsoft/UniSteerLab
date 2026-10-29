@@ -46,18 +46,19 @@ def local_checkpoint_path(
         )
     if not roots:
         raise ValueError("Configure CHECKPOINT_READ_ROOTS before local checkpoint reloads")
-    candidate = Path(path)
-    if not candidate.is_absolute():
-        candidate = roots[0] / candidate
-    candidate = Path(os.path.normpath(candidate))
-    if not any(candidate != allowed and candidate.is_relative_to(allowed) for allowed in roots):
-        raise ValueError("Checkpoint path is outside the permitted directories")
-    candidate = candidate.resolve()
-    if not any(candidate != allowed and candidate.is_relative_to(allowed) for allowed in roots):
-        raise ValueError("Checkpoint path is outside the permitted directories")
-    if not write and not candidate.is_file():
-        raise ValueError("Checkpoint must be an existing file in a permitted directory")
-    return candidate
+    candidate = os.path.abspath(os.path.join(roots[0], path))
+    for allowed in roots:
+        prefix = str(allowed).rstrip(os.sep) + os.sep
+        if candidate != str(allowed) and candidate.startswith(prefix):
+            resolved = os.path.realpath(candidate)
+            for resolved_root in roots:
+                resolved_prefix = str(resolved_root).rstrip(os.sep) + os.sep
+                if resolved != str(resolved_root) and resolved.startswith(resolved_prefix):
+                    result = Path(resolved)
+                    if not write and not result.is_file():
+                        raise ValueError("Checkpoint must be an existing file in a permitted directory")
+                    return result
+    raise ValueError("Checkpoint path is outside the permitted directories")
 
 
 def checkpoint_request_headers() -> dict[str, str]:

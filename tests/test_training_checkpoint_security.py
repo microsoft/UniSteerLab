@@ -184,9 +184,11 @@ class TrainingCheckpointTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 local_checkpoint_path(outside, root=root, write=True)
             # Reject lexical escapes before any filesystem resolution or user lookup.
-            with patch.object(Path, "resolve", autospec=True, side_effect=lambda path: path):
+            with patch("src.tool.checkpoint_security.os.path.realpath", wraps=os.path.realpath) as resolve:
                 with self.assertRaises(ValueError):
                     local_checkpoint_path("../outside.pt", root=root, write=True)
+                # Resolving the trusted root is allowed; the untrusted candidate is not resolved.
+                self.assertFalse(any("outside.pt" in str(call.args[0]) for call in resolve.call_args_list))
 
     def test_all_checkpoint_http_handlers_authenticate_before_access(self):
         cases = [
