@@ -46,9 +46,12 @@ def local_checkpoint_path(
         )
     if not roots:
         raise ValueError("Configure CHECKPOINT_READ_ROOTS before local checkpoint reloads")
-    candidate = Path(path).expanduser()
+    candidate = Path(path)
     if not candidate.is_absolute():
-        candidate = (roots[0] / candidate) if root is not None else candidate.absolute()
+        candidate = roots[0] / candidate
+    candidate = Path(os.path.normpath(candidate))
+    if not any(candidate != allowed and candidate.is_relative_to(allowed) for allowed in roots):
+        raise ValueError("Checkpoint path is outside the permitted directories")
     candidate = candidate.resolve()
     if not any(candidate != allowed and candidate.is_relative_to(allowed) for allowed in roots):
         raise ValueError("Checkpoint path is outside the permitted directories")

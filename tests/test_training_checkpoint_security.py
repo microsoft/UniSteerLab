@@ -180,8 +180,13 @@ class TrainingCheckpointTests(unittest.TestCase):
             self.assertEqual(checkpoint_tag("round-1.step_2"), "round-1.step_2")
             os.environ["CHECKPOINT_READ_ROOTS"] = str(outside.parent)
             self.assertEqual(local_checkpoint_path(outside), outside)
+            self.assertEqual(local_checkpoint_path("outside.pt"), outside)
             with self.assertRaises(ValueError):
                 local_checkpoint_path(outside, root=root, write=True)
+            # Reject lexical escapes before any filesystem resolution or user lookup.
+            with patch.object(Path, "resolve", autospec=True, side_effect=lambda path: path):
+                with self.assertRaises(ValueError):
+                    local_checkpoint_path("../outside.pt", root=root, write=True)
 
     def test_all_checkpoint_http_handlers_authenticate_before_access(self):
         cases = [

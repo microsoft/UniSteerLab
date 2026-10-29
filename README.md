@@ -82,8 +82,9 @@ export CHECKPOINT_READ_ROOTS="/path/to/checkpoints:/path/to/base-models"
 ```
 
 HTTP save paths must stay inside the training service's `checkpoint_dir`;
-extra read roots do not grant write access. Relative save paths are relative
-to that directory. Checkpoint tags must be 1-128 ASCII letters, digits,
+extra read roots do not grant write access. Relative paths use the training
+service's checkpoint directory, or the first read root on inference.
+HTTP paths do not expand `~`. Checkpoint tags must be 1-128 ASCII letters, digits,
 underscores, hyphens or dots, starting with a letter or digit. Traversal and
 symlink escapes are rejected, including saves triggered by rollout callbacks.
 Explicit command-line/startup checkpoint paths remain deployment-controlled.
