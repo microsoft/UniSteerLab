@@ -34,6 +34,7 @@ from loguru import logger
 from src.dataset.dataset import get_traj_num_steps
 from src.tool.checkpoint_security import (
     checkpoint_authorization_error,
+    local_checkpoint_path,
     redact_download_output,
     validate_checkpoint_url,
 )
@@ -292,10 +293,10 @@ class InferenceServer:
         if sas:
             ckpt_path = self._append_sas_if_needed(ckpt_path, sas)
 
-        cache_dir = Path(os.environ.get("INFERENCE_CACHE_DIR", "./models"))
+        cache_dir = Path(os.environ.get("INFERENCE_CACHE_DIR", "./models")).expanduser().resolve()
         cache_dir.mkdir(parents=True, exist_ok=True)
         local_name = self._checkpoint_name_from_path(ckpt_path)
-        local_path = cache_dir / local_name
+        local_path = local_checkpoint_path(cache_dir / local_name, root=cache_dir, write=True)
         if local_path.exists():
             logger.info(f"Using cached checkpoint: {local_path}")
             return str(local_path)
@@ -1577,6 +1578,8 @@ class InferenceServer:
                     status=400,
                     mimetype="application/json",
                 )
+            if not self._is_remote_uri(str(ckpt)):
+                ckpt = local_checkpoint_path(ckpt)
             local_ckpt = self._maybe_redirect_checkpoint_path(str(ckpt))
             with open_dict(self.cfg):
                 self.cfg.inference_checkpoint_path = local_ckpt
@@ -1616,6 +1619,8 @@ class InferenceServer:
                     mimetype="application/json",
                 )
 
+            if not self._is_remote_uri(str(ckpt)):
+                ckpt = local_checkpoint_path(ckpt)
             local_ckpt = self._load_dsrl_actor_checkpoint(str(ckpt))
             return Response(
                 response=json.dumps({"status": "ok", "checkpoint": local_ckpt, "actor": self.dsrl_actor.status()}),

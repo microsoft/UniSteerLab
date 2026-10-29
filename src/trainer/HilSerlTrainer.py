@@ -29,6 +29,7 @@ from src.dataset.dataset import FinetuneDataset
 from src.model.OpenPi.openpi_adapter import build_openpi_adapter
 from src.model.OpenPi.openpi_common import _cfg_get, resolve_openpi_policy_type, sync_normal_policy_horizon
 from src.utils.optim import optimizer_to
+from src.utils.checkpoint import load_checkpoint_state, save_checkpoint_state
 
 
 def _to_numpy(value: Any, *, dtype: Optional[np.dtype] = None) -> np.ndarray:
@@ -1078,13 +1079,13 @@ class HilSerlTrainer:
     def save_checkpoint(self, path: str | Path) -> str:
         ckpt_path = str(Path(path).expanduser().resolve())
         Path(ckpt_path).parent.mkdir(parents=True, exist_ok=True)
-        torch.save(self.state_dict(), ckpt_path)
+        save_checkpoint_state(self.state_dict(), ckpt_path)
         logger.info(f"Saved HIL-SERL checkpoint to {ckpt_path}")
         return ckpt_path
 
     def load_checkpoint(self, path: str | Path, *, resume_optimizer: bool = False) -> None:
         ckpt_path = str(Path(path).expanduser().resolve())
-        payload = torch.load(ckpt_path, map_location="cpu")
+        payload = load_checkpoint_state(ckpt_path)
         if not isinstance(payload, Mapping):
             raise TypeError(f"Invalid HIL-SERL checkpoint payload in {ckpt_path}")
         self.load_state_dict(payload, resume_optimizer=resume_optimizer)

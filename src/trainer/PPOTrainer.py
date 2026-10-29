@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from loguru import logger
+from src.utils.checkpoint import load_checkpoint_state, save_checkpoint_state
 
 from src.trainer.DSRLTrainer import (
     DSRLConfig, UnsquashedGaussianActor, _cfg_get,
@@ -316,14 +317,12 @@ class PPOTrainer:
     def save_checkpoint(self, path):
         path = Path(path).expanduser().resolve()
         path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(path.suffix + ".tmp")
-        torch.save(self.state_dict(), temporary)
-        temporary.replace(path)
+        save_checkpoint_state(self.state_dict(), path)
         logger.info(f"[nsl_ppo] saved {path} step={self.update_step} completed_rounds={len(self.consumed_rounds)}")
         return str(path)
 
     def load_checkpoint(self, path):
-        payload = torch.load(path, map_location="cpu", weights_only=False)
+        payload = load_checkpoint_state(path)
         if payload.get("algorithm") != "nsl_ppo":
             raise ValueError("NSL-PPO requires a full NSL-PPO checkpoint")
         saved = PPOConfig.from_cfg(payload["cfg"])

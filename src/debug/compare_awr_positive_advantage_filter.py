@@ -20,6 +20,7 @@ from omegaconf import OmegaConf, open_dict
 
 from src.trainer.AWRTrainer import AWRTrainer, compute_awr_weights
 from src.trainer.DSRLTrainer import batch_dsrl_observations_to_torch
+from src.utils.checkpoint import load_checkpoint_state
 
 
 def _parse_args() -> argparse.Namespace:
@@ -420,7 +421,7 @@ def _run_updates(
 
 
 def _load_replay_snapshot(trainer: AWRTrainer, checkpoint_path: Path) -> int:
-    payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    payload = load_checkpoint_state(checkpoint_path)
     if payload.get("algorithm") != "awr" or "replay_buffer" not in payload:
         raise ValueError(f"Checkpoint has no AWR replay state: {checkpoint_path}")
     checkpoint_step = int(payload["update_step"])

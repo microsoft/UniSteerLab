@@ -25,6 +25,7 @@ import torch
 from loguru import logger
 from torch import nn
 from torch.nn import functional as F
+from src.utils.checkpoint import load_checkpoint_state, save_checkpoint_state
 
 from src.model.OpenPi.openpi_common import has_explicit_openpi_policy_type
 from src.model.OpenPi.openpi_dsrl_noise import resolve_openpi_dsrl_noise_layout
@@ -1639,12 +1640,12 @@ class DSRLTrainer:
     def save_checkpoint(self, path: str | Path) -> str:
         ckpt_path = str(Path(path).expanduser().resolve())
         Path(ckpt_path).parent.mkdir(parents=True, exist_ok=True)
-        torch.save(self.state_dict(), ckpt_path)
+        save_checkpoint_state(self.state_dict(), ckpt_path)
         logger.info(f"Saved DSRL checkpoint to {ckpt_path}")
         return ckpt_path
 
     def load_checkpoint(self, path: str | Path, *, strict: bool = True) -> None:
         ckpt_path = str(Path(path).expanduser().resolve())
-        payload = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+        payload = load_checkpoint_state(ckpt_path)
         self.load_state_dict(payload, strict=strict)
         logger.info(f"Loaded DSRL checkpoint from {ckpt_path}")

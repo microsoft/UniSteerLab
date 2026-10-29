@@ -35,6 +35,7 @@ import torch
 from PIL import Image
 from flask import Flask, Response, request
 from loguru import logger
+from src.tool.checkpoint_security import checkpoint_management, checkpoint_tag, local_checkpoint_path
 
 try:
     from omegaconf import OmegaConf, open_dict
@@ -769,13 +770,14 @@ class DSRLTrainService:
 
     def _inference_checkpoint_uri(self, checkpoint_local: str) -> str:
         from src.tool.checkpoint_security import inference_actor_payload
+        from src.utils.checkpoint import save_checkpoint_state
 
-        actor_path = Path(checkpoint_local).with_suffix(".actor.pt")
-        temporary = actor_path.with_suffix(".pt.tmp")
+        actor_path = local_checkpoint_path(
+            Path(checkpoint_local).with_suffix(".actor.pt"), root=self.checkpoint_dir, write=True
+        )
         with self.lock:
             payload = inference_actor_payload(self.trainer.state_dict())
-            torch.save(payload, temporary)
-            temporary.replace(actor_path)
+            save_checkpoint_state(payload, actor_path)
         return self._checkpoint_uri_from_local(str(actor_path))
 
     def _finalize_train_now(
@@ -1429,8 +1431,9 @@ class DSRLTrainService:
     def _save_checkpoint_locked(self, *, tag: Optional[str] = None, path: Optional[str] = None) -> str:
         if path is None:
             step = int(self.trainer.update_step)
-            suffix = tag or f"step_{step:08d}"
+            suffix = checkpoint_tag(tag if tag is not None else f"step_{step:08d}")
             path = str(self.checkpoint_dir / f"dsrl_{suffix}.pt")
+        path = str(local_checkpoint_path(path, root=self.checkpoint_dir, write=True))
         ckpt_path = self.trainer.save_checkpoint(path)
         self.last_checkpoint_path = ckpt_path
         self._prune_old_checkpoints()
@@ -1452,12 +1455,14 @@ class DSRLTrainService:
             return self._save_checkpoint_locked(tag=tag, path=path)
 
     def load_checkpoint(self, path: str) -> None:
+        path = str(local_checkpoint_path(path, root=self.checkpoint_dir))
         with self.lock:
             self.trainer.load_checkpoint(path)
             self.last_checkpoint_path = str(Path(path).expanduser().resolve())
             self.last_checkpoint_step = int(self.trainer.update_step)
 
     def load_base_checkpoint(self, path: str) -> None:
+        path = str(local_checkpoint_path(path, root=self.checkpoint_dir))
         with self.lock:
             self.agent.load_checkpoint(path)
 
@@ -1723,6 +1728,7 @@ class DSRLTrainServerApp:
             logger.exception(f"[dsrl_train_server] train_step failed: {exc}")
             return _json_response({"status": "error", "message": str(exc)}, status=500)
 
+    @checkpoint_management
     def handle_save_checkpoint(self) -> Response:
         try:
             payload = self.service._parse_request_payload()
@@ -1730,8 +1736,9 @@ class DSRLTrainServerApp:
             return _json_response({"status": "ok", "checkpoint": ckpt})
         except Exception as exc:
             logger.exception(f"[dsrl_train_server] save_checkpoint failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Checkpoint save failed"}, status=500)
 
+    @checkpoint_management
     def handle_load_checkpoint(self) -> Response:
         try:
             payload = self.service._parse_request_payload()
@@ -1742,8 +1749,9 @@ class DSRLTrainServerApp:
             return _json_response({"status": "ok", "checkpoint": str(path)})
         except Exception as exc:
             logger.exception(f"[dsrl_train_server] load_checkpoint failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Checkpoint load failed"}, status=500)
 
+    @checkpoint_management
     def handle_load_base_checkpoint(self) -> Response:
         try:
             payload = self.service._parse_request_payload()
@@ -1754,7 +1762,7 @@ class DSRLTrainServerApp:
             return _json_response({"status": "ok", "checkpoint": str(path)})
         except Exception as exc:
             logger.exception(f"[dsrl_train_server] load_base_checkpoint failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Base checkpoint load failed"}, status=500)
 
     def handle_latest_checkpoint(self) -> Response:
         return _json_response(

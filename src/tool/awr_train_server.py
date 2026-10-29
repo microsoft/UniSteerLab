@@ -18,6 +18,7 @@ import requests
 import torch
 from flask import Flask, Response, request
 from loguru import logger
+from src.tool.checkpoint_security import checkpoint_management, checkpoint_tag, local_checkpoint_path
 
 try:
     from omegaconf import OmegaConf, open_dict
@@ -325,11 +326,12 @@ class AWRTrainService:
         return count
 
     def _save_checkpoint_locked(self, tag: str) -> Dict[str, str]:
+        tag = checkpoint_tag(tag)
         state_local = self.trainer.save_checkpoint(
-            self.checkpoint_dir / f"awr_state_{tag}.pt"
+            local_checkpoint_path(self.checkpoint_dir / f"awr_state_{tag}.pt", root=self.checkpoint_dir, write=True)
         )
         actor_local = self.trainer.save_actor_checkpoint(
-            self.checkpoint_dir / f"awr_actor_{tag}.pt"
+            local_checkpoint_path(self.checkpoint_dir / f"awr_actor_{tag}.pt", root=self.checkpoint_dir, write=True)
         )
         self.last_checkpoint_path = state_local
         self.last_actor_checkpoint_path = actor_local
@@ -477,6 +479,7 @@ class AWRTrainService:
             )
 
     def load_checkpoint(self, path: str) -> None:
+        path = str(local_checkpoint_path(path, root=self.checkpoint_dir))
         with self.lock:
             self.trainer.load_checkpoint(path)
             self.last_checkpoint_path = str(Path(path).expanduser().resolve())
@@ -581,6 +584,7 @@ class AWRTrainServerApp:
             logger.exception(f"[awr_train_server] train_step failed: {exc}")
             return _json_response({"status": "error", "message": str(exc)}, status=500)
 
+    @checkpoint_management
     def handle_save_checkpoint(self) -> Response:
         try:
             payload = request.get_json(force=True, silent=True) or {}
@@ -589,8 +593,9 @@ class AWRTrainServerApp:
             )
         except Exception as exc:
             logger.exception(f"[awr_train_server] save_checkpoint failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Checkpoint save failed"}, status=500)
 
+    @checkpoint_management
     def handle_load_checkpoint(self) -> Response:
         try:
             payload = request.get_json(force=True, silent=False) or {}
@@ -601,7 +606,7 @@ class AWRTrainServerApp:
             return _json_response({"status": "ok", "checkpoint": str(path)})
         except Exception as exc:
             logger.exception(f"[awr_train_server] load_checkpoint failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Checkpoint load failed"}, status=500)
 
     def handle_latest_checkpoint(self) -> Response:
         return _json_response(

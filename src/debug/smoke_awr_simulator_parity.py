@@ -14,6 +14,7 @@ from unittest.mock import patch
 import numpy as np
 import msgpack
 import torch
+from src.utils.checkpoint import load_checkpoint_state, save_checkpoint_state
 
 from src.agent.dsrl_actor_agent import DSRLActorAgent
 from src.tool.awr_train_server import AWRServerConfig, AWRTrainService
@@ -428,7 +429,7 @@ def main() -> None:
         resumed.load_checkpoint(awr_checkpoint)
         if resumed.replay_buffer.size != trainer.replay_buffer.size:
             raise AssertionError("AWR replay was not restored")
-        saved = torch.load(awr_checkpoint, map_location="cpu", weights_only=False)
+        saved = load_checkpoint_state(awr_checkpoint)
         assert saved["awr_cfg"]["awr_loss_mode"] == args.loss_mode
         original_batch = trainer._sample_batch()
         resumed_batch = resumed._sample_batch()
@@ -445,7 +446,7 @@ def main() -> None:
         # Checkpoints predating the mode field mean standard, just like existing configs.
         saved["awr_cfg"].pop("awr_loss_mode")
         legacy_checkpoint = root / "legacy_standard.pt"
-        torch.save(saved, legacy_checkpoint)
+        save_checkpoint_state(saved, legacy_checkpoint)
         if args.loss_mode == "standard":
             resumed.load_checkpoint(legacy_checkpoint)
             saved["awr_cfg"]["awr_loss_mode"] = "success_label_active_mean"

@@ -62,15 +62,32 @@ Inference binds to `127.0.0.1` by default. Keep all research services on
 trusted, access-controlled networks; the remaining training, action, and
 rollout interfaces are not a general authenticated public API.
 
-To enable `/load_checkpoint` and `/load_dsrl_actor_checkpoint`, set the
+To enable checkpoint load/save management endpoints on all inference and
+DSRL/NSL, AWR, and HIL-SERL training services, set the
 same strong `INFERENCE_ADMIN_TOKEN` on inference and training processes.
 These endpoints require `Authorization: Bearer <token>`; they return 503
 when no token is configured and 401 for a missing or incorrect token.
-SFT, DSRL/NSL, and AWR reload clients send this header automatically.
+SFT, DSRL/NSL, AWR, and HIL-SERL reload clients send this header automatically.
 Keep tokens out of commands committed to Git. Use a protected transport
 such as an SSH tunnel or authenticated TLS proxy for cross-machine use.
 
-Local checkpoint loading remains available. Remote downloads require an
+HTTP local checkpoint reads must be inside `CHECKPOINT_READ_ROOTS`
+(absolute directories separated by the platform path separator, `:` on Linux).
+Training services also allow reads from their configured `checkpoint_dir`.
+Include the inference machine's SCP destination and any base-model checkpoint
+directories when configuring these roots. For example:
+
+```bash
+export CHECKPOINT_READ_ROOTS="/path/to/checkpoints:/path/to/base-models"
+```
+
+HTTP save paths must stay inside the training service's `checkpoint_dir`;
+extra read roots do not grant write access. Relative save paths are relative
+to that directory. Checkpoint tags must be 1-128 ASCII letters, digits,
+underscores, hyphens or dots, starting with a letter or digit. Traversal and
+symlink escapes are rejected, including saves triggered by rollout callbacks.
+Explicit command-line/startup checkpoint paths remain deployment-controlled.
+Remote downloads require an
 explicit HTTPS container/directory allowlist, for example:
 
 ```bash
@@ -86,8 +103,15 @@ Inference loads actor and base-policy checkpoints with PyTorch's
 checkpoint: use a compatible tensor/primitive checkpoint produced by a
 trusted training process. DSRL/NSL reloads export an actor-only checkpoint,
 excluding replay buffers and optimizer state; full trainer checkpoints
-remain separate for local training resume. AWR already exports actor-only
-checkpoints. Restricted loading reduces arbitrary-pickle execution risk,
+remain separate. All five RL trainers use restricted loading for full resume,
+with NumPy replay arrays/scalars and deques encoded as tensor/primitive-safe
+records. Optimizers, replay cursors, counters, and each trainer's existing RNG
+state are preserved. Plain tensor/primitive legacy checkpoints still load;
+legacy checkpoints containing pickled NumPy objects are rejected and must be
+re-exported in a trusted, isolated environment using
+`src.utils.checkpoint.save_checkpoint_state`. There is no unsafe-pickle
+fallback in the services. AWR already exports actor-only checkpoints.
+Restricted loading reduces arbitrary-pickle execution risk,
 but does not make untrusted weights safe or eliminate resource exhaustion.
 
 ## Physical safety
@@ -110,7 +134,7 @@ Third-party models, libraries, and data retain their own licenses.
 ## Validation
 
 ```bash
-uv run pytest -q tests/test_checkpoint_security.py tests/test_restricted_checkpoints.py
+uv run pytest -q tests/test_checkpoint_security.py tests/test_restricted_checkpoints.py tests/test_training_checkpoint_security.py
 uv run pytest -q tests/test_dsrl_fixed_point_inverse.py
 ```
 

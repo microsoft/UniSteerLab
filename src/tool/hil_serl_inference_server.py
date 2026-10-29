@@ -30,6 +30,7 @@ except Exception:  # pragma: no cover
 from src.agent.hil_serl_actor_agent import HilSerlActorAgent
 from src.agent.inference_agent import InferenceAgent
 from src.tool.hil_serl_reward import write_hil_serl_reward_sidecar
+from src.tool.checkpoint_security import checkpoint_management, local_checkpoint_path
 
 
 class HilSerlInferenceServer:
@@ -223,17 +224,19 @@ class HilSerlInferenceServer:
             logger.exception(f'HIL-SERL rollout_complete error: {exc}')
             return Response(response=json.dumps({'status': 'error', 'message': str(exc)}), status=500, mimetype='application/json')
 
+    @checkpoint_management
     def handle_load_hil_serl_checkpoint(self) -> Response:
         try:
             data = request.get_json() or {}
             ckpt = data.get('checkpoint', None)
             if not ckpt:
                 return Response(response=json.dumps({'status': 'error', 'message': 'missing checkpoint'}), status=400, mimetype='application/json')
+            ckpt = local_checkpoint_path(ckpt)
             self.hil_actor.load_checkpoint(str(ckpt))
             return Response(response=json.dumps({'status': 'ok', 'checkpoint': str(Path(ckpt).expanduser().resolve()), 'actor': self.hil_actor.status()}), status=200, mimetype='application/json')
         except Exception as exc:
             logger.exception(f'handle_load_hil_serl_checkpoint error: {exc}')
-            return Response(response=json.dumps({'status': 'error', 'message': str(exc)}), status=500, mimetype='application/json')
+            return Response(response=json.dumps({'status': 'error', 'message': 'Checkpoint load failed'}), status=500, mimetype='application/json')
 
     def handle_hil_serl_status(self) -> Response:
         return Response(response=json.dumps({'status': 'ok', 'actor': self.hil_actor.status()}), status=200, mimetype='application/json')

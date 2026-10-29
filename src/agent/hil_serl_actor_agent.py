@@ -81,7 +81,9 @@ class HilSerlActorAgent:
 
     def load_checkpoint(self, path: str) -> None:
         ckpt_path = str(Path(path).expanduser().resolve())
-        payload = torch.load(ckpt_path, map_location="cpu")
+        from src.utils.checkpoint import load_checkpoint_state
+
+        payload = load_checkpoint_state(ckpt_path)
         if not isinstance(payload, dict) or "actor" not in payload:
             raise TypeError(f"Invalid HIL-SERL checkpoint payload in {ckpt_path}")
         self.actor.load_state_dict(payload["actor"], strict=True)

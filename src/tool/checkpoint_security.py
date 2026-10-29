@@ -1,13 +1,60 @@
-"""Shared access control for inference checkpoint reloads."""
+"""Shared access control and filesystem boundaries for checkpoint management."""
 
 from __future__ import annotations
 
 import hmac
+from functools import wraps
 import os
+from pathlib import Path
 import re
 from collections.abc import Mapping
 from typing import Any
 from urllib.parse import unquote, urlparse
+
+
+def checkpoint_management(handler):
+    @wraps(handler)
+    def authorized(*args, **kwargs):
+        from flask import jsonify, request
+        from loguru import logger
+
+        error = checkpoint_authorization_error(request.headers.get("Authorization", ""))
+        if error is not None:
+            status, message = error
+            logger.warning("Checkpoint management rejected: {}", message)
+            return jsonify(status="error", message=message), status
+        return handler(*args, **kwargs)
+
+    return authorized
+
+
+def checkpoint_tag(tag: str) -> str:
+    if not isinstance(tag, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", tag):
+        raise ValueError("Checkpoint tag must be a single filename component")
+    return tag
+
+
+def local_checkpoint_path(
+    path: str | Path, *, root: str | Path | None = None, write: bool = False
+) -> Path:
+    roots = [Path(root).expanduser().resolve()] if root is not None else []
+    if not write:
+        roots.extend(
+            Path(item).expanduser().resolve()
+            for item in os.environ.get("CHECKPOINT_READ_ROOTS", "").split(os.pathsep)
+            if item
+        )
+    if not roots:
+        raise ValueError("Configure CHECKPOINT_READ_ROOTS before local checkpoint reloads")
+    candidate = Path(path).expanduser()
+    if not candidate.is_absolute():
+        candidate = (roots[0] / candidate) if root is not None else candidate.absolute()
+    candidate = candidate.resolve()
+    if not any(candidate != allowed and candidate.is_relative_to(allowed) for allowed in roots):
+        raise ValueError("Checkpoint path is outside the permitted directories")
+    if not write and not candidate.is_file():
+        raise ValueError("Checkpoint must be an existing file in a permitted directory")
+    return candidate
 
 
 def checkpoint_request_headers() -> dict[str, str]:

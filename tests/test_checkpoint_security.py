@@ -16,6 +16,7 @@ from src.tool.checkpoint_security import (
     checkpoint_authorization_error,
     checkpoint_request_headers,
     inference_actor_payload,
+    local_checkpoint_path,
     redact_download_output,
     validate_checkpoint_url,
 )
@@ -42,6 +43,7 @@ def inference_harness():
         request=request, json=json, logger=Mock(), open_dict=lambda cfg: nullcontext(cfg),
         checkpoint_authorization_error=checkpoint_authorization_error,
         validate_checkpoint_url=validate_checkpoint_url,
+        local_checkpoint_path=local_checkpoint_path,
     )
     exec(compile(ast.Module(body=[cls], type_ignores=[]), "<inference-security-methods>", "exec"), namespace)
     return namespace["InferenceServer"](), namespace["logger"]
@@ -139,14 +141,19 @@ class CheckpointSecurityTests(unittest.TestCase):
         server.agent.load_checkpoint.assert_not_called()
         server._load_dsrl_actor_checkpoint.assert_not_called()
         headers = checkpoint_request_headers()
-        self.assertEqual(client.post("/load_checkpoint", json={"checkpoint": "local.pt"}, headers=headers).status_code, 200)
-        server.agent.load_checkpoint.assert_called_once_with("local.pt")
-        server.agent.load_checkpoint.side_effect = RuntimeError("https://example.invalid/x?sig=never-return-this")
-        server._load_dsrl_actor_checkpoint.side_effect = RuntimeError("sig=never-return-this")
-        for endpoint in ["/load_checkpoint", "/load_dsrl_actor_checkpoint"]:
-            response = client.post(endpoint, json={"checkpoint": "local.pt"}, headers=headers)
-            self.assertEqual(response.status_code, 500)
-            self.assertNotIn("never-return-this", response.get_data(as_text=True))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "local.pt"
+            path.touch()
+            os.environ["CHECKPOINT_READ_ROOTS"] = directory
+            payload = {"checkpoint": str(path)}
+            self.assertEqual(client.post("/load_checkpoint", json=payload, headers=headers).status_code, 200)
+            server.agent.load_checkpoint.assert_called_once_with(str(path))
+            server.agent.load_checkpoint.side_effect = RuntimeError("https://example.invalid/x?sig=never-return-this")
+            server._load_dsrl_actor_checkpoint.side_effect = RuntimeError("sig=never-return-this")
+            for endpoint in ["/load_checkpoint", "/load_dsrl_actor_checkpoint"]:
+                response = client.post(endpoint, json=payload, headers=headers)
+                self.assertEqual(response.status_code, 500)
+                self.assertNotIn("never-return-this", response.get_data(as_text=True))
         self.assertNotIn("never-return-this", str(logger.mock_calls))
 
     def test_remote_failure_does_not_expose_appended_environment_sas(self):

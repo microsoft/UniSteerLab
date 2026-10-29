@@ -14,6 +14,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from loguru import logger
+from src.utils.checkpoint import load_checkpoint_state, save_checkpoint_state
 
 from src.trainer.DSRLTrainer import (
     DSRLConfig,
@@ -513,7 +514,7 @@ class AWRTrainer:
 
     def _load_actor(self, checkpoint_path: str | Path) -> UnsquashedGaussianActor:
         path = Path(checkpoint_path).expanduser().resolve()
-        payload = torch.load(path, map_location="cpu", weights_only=False)
+        payload = load_checkpoint_state(path)
         for key in (
             "actor_distribution",
             "cfg",
@@ -826,20 +827,20 @@ class AWRTrainer:
     def save_checkpoint(self, path: str | Path) -> str:
         checkpoint_path = Path(path).expanduser().resolve()
         checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
-        torch.save(self.state_dict(), checkpoint_path)
+        save_checkpoint_state(self.state_dict(), checkpoint_path)
         logger.info(f"[awr] saved checkpoint to {checkpoint_path}")
         return str(checkpoint_path)
 
     def save_actor_checkpoint(self, path: str | Path) -> str:
         checkpoint_path = Path(path).expanduser().resolve()
         checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
-        torch.save(self.actor_state_dict(), checkpoint_path)
+        save_checkpoint_state(self.actor_state_dict(), checkpoint_path)
         logger.info(f"[awr] saved inference actor checkpoint to {checkpoint_path}")
         return str(checkpoint_path)
 
     def load_checkpoint(self, path: str | Path) -> None:
         checkpoint_path = Path(path).expanduser().resolve()
-        payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+        payload = load_checkpoint_state(checkpoint_path)
         if payload.get("algorithm") != "awr":
             raise ValueError(f"Not an AWR checkpoint: {checkpoint_path}")
         if payload.get("actor_distribution") != self.cfg.actor_distribution:

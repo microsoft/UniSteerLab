@@ -28,6 +28,7 @@ import numpy as np
 import requests
 from flask import Flask, Response, request
 from loguru import logger
+from src.tool.checkpoint_security import checkpoint_management, checkpoint_request_headers, checkpoint_tag, local_checkpoint_path
 
 try:
     from omegaconf import OmegaConf, open_dict
@@ -755,6 +756,7 @@ class HilSerlTrainService:
         response = requests.post(
             f"{self.infer_server_url.rstrip('/')}/load_hil_serl_checkpoint",
             json={"checkpoint": str(checkpoint_path)},
+            headers=checkpoint_request_headers(),
             timeout=600,
         )
         if response.status_code != 200:
@@ -768,8 +770,9 @@ class HilSerlTrainService:
 
     def _save_checkpoint_locked(self, *, tag: Optional[str] = None, path: Optional[str] = None) -> str:
         if path is None:
-            suffix = str(tag or f"step_{int(self.trainer.update_step):08d}")
+            suffix = checkpoint_tag(tag if tag is not None else f"step_{int(self.trainer.update_step):08d}")
             path = str(self.checkpoint_dir / f"hil_serl_{suffix}.pt")
+        path = str(local_checkpoint_path(path, root=self.checkpoint_dir, write=True))
         ckpt_path = self.trainer.save_checkpoint(path)
         self.last_checkpoint_path = ckpt_path
         self._prune_old_checkpoints()
@@ -791,6 +794,7 @@ class HilSerlTrainService:
             return self._save_checkpoint_locked(tag=tag, path=path)
 
     def load_checkpoint(self, path: str) -> None:
+        path = str(local_checkpoint_path(path, root=self.checkpoint_dir))
         with self.lock:
             self.trainer.load_checkpoint(path)
             self.last_checkpoint_path = str(Path(path).expanduser().resolve())
@@ -982,6 +986,7 @@ class HilSerlTrainServerApp:
             logger.exception(f"[hil_serl_train_server] train_step failed: {exc}")
             return _json_response({"status": "error", "message": str(exc)}, status=500)
 
+    @checkpoint_management
     def handle_save_checkpoint(self) -> Response:
         try:
             payload = request.get_json(force=True, silent=True) or {}
@@ -993,8 +998,9 @@ class HilSerlTrainServerApp:
             return _json_response({"status": "ok", "checkpoint": {"local": ckpt_local, "uri": ckpt_uri}})
         except Exception as exc:
             logger.exception(f"[hil_serl_train_server] save_checkpoint failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Checkpoint save failed"}, status=500)
 
+    @checkpoint_management
     def handle_load_checkpoint(self) -> Response:
         try:
             payload = request.get_json(force=True, silent=False) or {}
@@ -1005,7 +1011,7 @@ class HilSerlTrainServerApp:
             return _json_response({"status": "ok", "checkpoint": str(Path(str(checkpoint)).expanduser().resolve())})
         except Exception as exc:
             logger.exception(f"[hil_serl_train_server] load_checkpoint failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Checkpoint load failed"}, status=500)
 
     def handle_latest_checkpoint(self) -> Response:
         return _json_response(
