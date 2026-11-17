@@ -29,6 +29,7 @@ import requests
 from flask import Flask, Response, request
 from loguru import logger
 from src.tool.checkpoint_security import checkpoint_management, checkpoint_request_headers, checkpoint_tag, local_checkpoint_path
+from src.tool.rollout_security import RolloutPathError, rollout_path_error_response, rollout_tree
 
 try:
     from omegaconf import OmegaConf, open_dict
@@ -921,7 +922,7 @@ class HilSerlTrainServerApp:
             trajectory_dir = payload.get("trajectory_dir")
             if not trajectory_dir:
                 return _json_response({"status": "error", "message": "missing trajectory_dir"}, status=400)
-            trajectory_dir = str(Path(str(trajectory_dir)).expanduser().resolve())
+            trajectory_dir = str(rollout_tree(trajectory_dir))
 
             with self.service._job_lock:
                 if self.service._busy:
@@ -930,6 +931,7 @@ class HilSerlTrainServerApp:
 
             def _train_job() -> None:
                 try:
+                    rollout_tree(trajectory_dir)
                     result = self.service.train_rollout_root(
                         trajectory_dir=trajectory_dir,
                         request_id=request_id,
@@ -943,13 +945,13 @@ class HilSerlTrainServerApp:
                         }
                 except Exception as exc:
                     logger.exception(f"[hil_serl_train_server] rollout_complete failed: {exc}")
-                    self.service.last_error = str(exc)
+                    self.service.last_error = "Rollout training failed"
                     with self.service._job_lock:
                         self.service._last_job = {
                             "status": "error",
                             "request_id": request_id,
                             "trajectory_dir": trajectory_dir,
-                            "message": str(exc),
+                            "message": "Rollout training failed",
                         }
                 finally:
                     with self.service._job_lock:
@@ -957,9 +959,11 @@ class HilSerlTrainServerApp:
 
             threading.Thread(target=_train_job, daemon=True).start()
             return _json_response({"status": "accepted", "request_id": request_id}, status=202)
+        except RolloutPathError:
+            return rollout_path_error_response()
         except Exception as exc:
             logger.exception(f"[hil_serl_train_server] rollout_complete request failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Rollout completion failed"}, status=500)
 
     def handle_train_step(self) -> Response:
         try:
@@ -984,7 +988,7 @@ class HilSerlTrainServerApp:
             return _json_response({"status": "ok", "result": {"num_updates": num_updates, "train_metrics": metrics}})
         except Exception as exc:
             logger.exception(f"[hil_serl_train_server] train_step failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Training step failed"}, status=500)
 
     @checkpoint_management
     def handle_save_checkpoint(self) -> Response:

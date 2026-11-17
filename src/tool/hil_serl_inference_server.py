@@ -31,6 +31,7 @@ from src.agent.hil_serl_actor_agent import HilSerlActorAgent
 from src.agent.inference_agent import InferenceAgent
 from src.tool.hil_serl_reward import write_hil_serl_reward_sidecar
 from src.tool.checkpoint_security import checkpoint_management, local_checkpoint_path
+from src.tool.rollout_security import RolloutPathError, rollout_path_error_response, rollout_paths, rollout_tree
 
 
 class HilSerlInferenceServer:
@@ -185,7 +186,7 @@ class HilSerlInferenceServer:
             return Response(response=json.dumps({'status': 'ok', 'request_id': request_id}), status=200, mimetype='application/json')
         except Exception as exc:
             logger.exception(f'handle_register_rollout error: {exc}')
-            return Response(response=json.dumps({'status': 'error', 'message': str(exc)}), status=500, mimetype='application/json')
+            return Response(response=json.dumps({'status': 'error', 'message': 'Rollout registration failed'}), status=500, mimetype='application/json')
 
     def handle_rollout_complete(self) -> Response:
         try:
@@ -195,9 +196,10 @@ class HilSerlInferenceServer:
             success = bool(data.get('success', False))
             num_trajectories = int(data.get('num_trajectories', 0))
             meta = data.get('meta', {}) or {}
-            local_dir = Path(trajectory_dir).expanduser().resolve()
-            if not local_dir.exists():
-                return Response(response=json.dumps({'status': 'error', 'message': f'trajectory_dir not found: {trajectory_dir}'}), status=400, mimetype='application/json')
+            local_dir = rollout_tree(trajectory_dir)
+            for key in ("model_trajectory_dirs", "human_trajectory_dirs"):
+                if key in data:
+                    data[key] = rollout_paths(data[key])
             traj_dirs = self._discover_rollout_trajectory_dirs(local_dir)
             reward_rollouts = [self._write_hil_serl_reward_sidecar(trajectory_dir=traj_dir) for traj_dir in traj_dirs]
             payload = {
@@ -220,9 +222,11 @@ class HilSerlInferenceServer:
             if self._rollout_callback is not None:
                 self._rollout_callback(request_id=request_id, trajectory_dir=str(local_dir), meta=payload)
             return Response(response=json.dumps({'status': 'ok', 'request_id': request_id}), status=200, mimetype='application/json')
+        except RolloutPathError:
+            return rollout_path_error_response()
         except Exception as exc:
             logger.exception(f'HIL-SERL rollout_complete error: {exc}')
-            return Response(response=json.dumps({'status': 'error', 'message': str(exc)}), status=500, mimetype='application/json')
+            return Response(response=json.dumps({'status': 'error', 'message': 'Rollout completion failed'}), status=500, mimetype='application/json')
 
     @checkpoint_management
     def handle_load_hil_serl_checkpoint(self) -> Response:

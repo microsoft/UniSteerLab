@@ -14,6 +14,7 @@ from omegaconf import OmegaConf, open_dict
 
 from src.trainer.SFTTrainer import SFTTrainer
 from src.trainer.online import build_online_trainer
+from src.tool.rollout_security import RolloutPathError, rollout_path_error_response, rollout_paths, rollout_tree
 
 
 def _map_local_to_uri(path: str, local_prefix: Optional[str], uri_prefix: Optional[str]) -> str:
@@ -126,6 +127,9 @@ class TrainControlServer:
         model_traj_dirs = [str(path) for path in (payload.get("model_trajectory_dirs") or []) if str(path).strip()]
 
         try:
+            rollout_tree(rollout_dir)
+            rollout_paths(human_traj_dirs)
+            rollout_paths(model_traj_dirs)
             logger.info(
                 f"[train_job] request_id={request_id} rollout_dir={rollout_dir} "
                 f"human_traj_dirs={len(human_traj_dirs)}"
@@ -199,7 +203,7 @@ class TrainControlServer:
                     "request_id": request_id,
                     "rollout_dir": rollout_dir,
                     "human_traj_dirs": human_traj_dirs,
-                    "message": str(e),
+                    "message": "Rollout training failed",
                 }
 
         finally:
@@ -224,8 +228,9 @@ class TrainControlServer:
             if not rollout_dir:
                 return Response(json.dumps({"status": "error", "message": "missing trajectory_dir"}), 400, mimetype="application/json")
 
-            if not Path(rollout_dir).exists():
-                return Response(json.dumps({"status": "error", "message": f"trajectory_dir not found: {rollout_dir}"}), 400, mimetype="application/json")
+            payload["trajectory_dir"] = str(rollout_tree(rollout_dir))
+            for key in ("model_trajectory_dirs", "human_trajectory_dirs"):
+                payload[key] = rollout_paths(payload.get(key))
 
             with self._lock:
                 if self._busy:
@@ -236,8 +241,11 @@ class TrainControlServer:
             th.start()
 
             return Response(json.dumps({"status": "accepted"}), 202, mimetype="application/json")
+        except RolloutPathError:
+            return rollout_path_error_response()
         except Exception as e:
-            return Response(json.dumps({"status": "error", "message": str(e)}), 500, mimetype="application/json")
+            logger.exception(f"[train_server] rollout_complete failed: {e}")
+            return Response(json.dumps({"status": "error", "message": "Rollout completion failed"}), 500, mimetype="application/json")
 
     def handle_status(self) -> Response:
         with self._lock:
@@ -268,8 +276,9 @@ class TrainControlServer:
             )
             return Response(r.text, r.status_code, mimetype="application/json")
         except Exception as e:
+            logger.exception(f"[train_server] rollout request failed: {e}")
             return Response(
-                json.dumps({"status": "error", "message": str(e)}),
+                json.dumps({"status": "error", "message": "Rollout request failed"}),
                 500,
                 mimetype="application/json",
             )

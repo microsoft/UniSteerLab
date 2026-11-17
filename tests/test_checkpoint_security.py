@@ -5,6 +5,7 @@ from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -20,6 +21,7 @@ from src.tool.checkpoint_security import (
     redact_download_output,
     validate_checkpoint_url,
 )
+from src.tool.rollout_security import RolloutPathError, rollout_path_error_response
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +34,7 @@ def inference_harness():
     names = {
         "_maybe_redirect_checkpoint_path", "_is_remote_uri", "_checkpoint_name_from_path",
         "_append_sas_if_needed", "handle_load_checkpoint", "handle_load_dsrl_actor_checkpoint",
+        "_azcopy_copy", "_redact_url_query",
     }
     cls.body = [node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name in names]
     import hashlib
@@ -41,11 +44,13 @@ def inference_harness():
         os=os, Path=Path, hashlib=hashlib, urlparse=urlparse, unquote=unquote,
         ParseResult=ParseResult, urlunparse=urlunparse, Response=Response,
         request=request, json=json, logger=Mock(), open_dict=lambda cfg: nullcontext(cfg),
+        subprocess=subprocess, InferenceServer=None,
         checkpoint_authorization_error=checkpoint_authorization_error,
         validate_checkpoint_url=validate_checkpoint_url,
         local_checkpoint_path=local_checkpoint_path,
     )
     exec(compile(ast.Module(body=[cls], type_ignores=[]), "<inference-security-methods>", "exec"), namespace)
+    namespace["InferenceServer"] = namespace[cls.name]
     return namespace["InferenceServer"](), namespace["logger"]
 
 
@@ -169,6 +174,62 @@ class CheckpointSecurityTests(unittest.TestCase):
                 server._maybe_redirect_checkpoint_path("https://example.blob.core.windows.net/models/a.pt")
             self.assertNotIn("never-return-this", str(error.exception))
             self.assertIn("sig=never-return-this", server._azcopy_copy.call_args.args[0])
+
+    def test_azcopy_preserves_url_as_one_argument_without_a_shell(self):
+        server, _ = inference_harness()
+        source = "https://example.blob.core.windows.net/models/a.pt?x=$(whoami);echo test"
+        process = Mock(stdout=[], wait=Mock(return_value=0))
+        with patch("subprocess.Popen", return_value=process) as popen:
+            self.assertTrue(server._azcopy_copy(source, "/tmp/checkpoint.pt"))
+        args, kwargs = popen.call_args
+        self.assertEqual(args[0][:4], ["azcopy", "copy", source, "/tmp/checkpoint.pt"])
+        self.assertFalse(kwargs.get("shell", False))
+
+    def test_http_handlers_hide_internal_exception_details(self):
+        import __future__
+
+        cases = [
+            ("dsrl_train_server.py", "DSRLTrainServerApp",
+             ("handle_add_transition", "handle_add_episode", "handle_train_step")),
+            ("hil_serl_train_server.py", "HilSerlTrainServerApp", ("handle_train_step",)),
+            ("awr_train_server.py", "AWRTrainServerApp", ("handle_train_step",)),
+            ("reward_server.py", "RewardServerApp", ("handle_submit", "handle_score_sync")),
+            ("train_server.py", "TrainControlServer", ("handle_request_rollout",)),
+            ("inference_server.py", "InferenceServer", ("handle_register_rollout",)),
+            ("hil_serl_inference_server.py", "HilSerlInferenceServer", ("handle_register_rollout",)),
+        ]
+        app = Flask(__name__)
+        sentinel = "internal-private-path-and-access-token"
+        for filename, class_name, names in cases:
+            tree = ast.parse((ROOT / "src/tool" / filename).read_text())
+            cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
+            cls.body = [node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name in names]
+            logger = Mock()
+            namespace = dict(
+                request=request, Response=Response, json=json, logger=logger,
+                RolloutPathError=RolloutPathError,
+                rollout_path_error_response=rollout_path_error_response,
+                _json_response=lambda payload, status=200: Response(
+                    json.dumps(payload), status=status, mimetype="application/json"
+                ),
+            )
+            exec(compile(ast.Module(body=[cls], type_ignores=[]), filename, "exec",
+                         flags=__future__.annotations.compiler_flag), namespace)
+            for name in names:
+                with self.subTest(server=class_name, handler=name):
+                    runtime = namespace[class_name]()
+                    runtime.service = Mock()
+                    runtime.service._parse_request_payload.side_effect = RuntimeError(sentinel)
+                    runtime.service._run_updates.side_effect = RuntimeError(sentinel)
+                    runtime.service.train_steps.side_effect = RuntimeError(sentinel)
+                    runtime._parse_request_payload = Mock(side_effect=RuntimeError(sentinel))
+                    runtime.infer_server_url = "https://example.invalid"
+                    with app.test_request_context(json={"request_id": "test", "actor_updates": 1}):
+                        with patch.object(request, "get_json", side_effect=RuntimeError(sentinel)):
+                            response = getattr(runtime, name)()
+                    self.assertGreaterEqual(response.status_code, 400)
+                    self.assertNotIn(sentinel, response.get_data(as_text=True))
+                    self.assertTrue(logger.mock_calls)
 
 
 if __name__ == "__main__":

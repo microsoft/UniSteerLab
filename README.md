@@ -122,6 +122,40 @@ fallback in the services. AWR already exports actor-only checkpoints.
 Restricted loading reduces arbitrary-pickle execution risk,
 but does not make untrusted weights safe or eliminate resource exhaustion.
 
+## Rollout and media read boundaries
+
+Set `ROLLOUT_READ_ROOTS` on **each** inference, training (including AWR), and
+reward-server process that consumes local rollout/media paths:
+
+```bash
+export ROLLOUT_READ_ROOTS="/absolute/path/to/rollouts:/absolute/path/to/reward-media"
+```
+
+Use the platform path separator (`:` on Linux). These roots are independent
+of `CHECKPOINT_READ_ROOTS` and checkpoint bearer-token authorization; neither
+checkpoint settings nor an upload prefix grants rollout read access.
+Include the inference machine's collection directories, the training
+machine's SCP/shared-storage destinations, and any reward-server media
+directories, using paths local to each process. Restart services after
+updating their environment. Clients keep the existing JSON fields and lists.
+
+`trajectory_dir`, every model/human trajectory-list entry (including
+inference callback metadata), reward `frame_paths`, and `video_path` must
+exist inside an allowed root. Relative inputs retain their process-working-
+directory meaning and `~` expands to the service user's home. Directory
+trees are checked before discovery, upload, reading, or callback scheduling;
+escaping traversal, sibling-prefix matches, and escaping descendant symlinks
+are rejected with HTTP 400, not silently skipped or replaced with another
+input source. Explicit invalid media paths are rejected even alongside
+inline frames. Inline-only reward requests do not require local read roots.
+Remote inference completion URLs must match the configured upload-prefix
+mapping and map to an existing, locally visible directory inside
+`ROLLOUT_READ_ROOTS`; arbitrary URLs no longer fall back to callbacks.
+
+Keep allowed directories writable only by trusted rollout producers.
+The guards do not provide filesystem isolation against concurrent mutation
+by an untrusted local writer, nor do they authenticate rollout endpoints.
+
 ## Physical safety
 
 Only run physical experiments in a controlled environment with a competent
@@ -143,6 +177,7 @@ Third-party models, libraries, and data retain their own licenses.
 
 ```bash
 uv run pytest -q tests/test_checkpoint_security.py tests/test_restricted_checkpoints.py tests/test_training_checkpoint_security.py
+uv run pytest -q tests/test_rollout_security.py
 uv run pytest -q tests/test_dsrl_fixed_point_inverse.py
 ```
 

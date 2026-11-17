@@ -36,6 +36,7 @@ from PIL import Image
 from flask import Flask, Response, request
 from loguru import logger
 from src.tool.checkpoint_security import checkpoint_management, checkpoint_tag, local_checkpoint_path
+from src.tool.rollout_security import RolloutPathError, rollout_path_error_response, rollout_paths, rollout_tree
 
 try:
     from omegaconf import OmegaConf, open_dict
@@ -1632,7 +1633,7 @@ class DSRLTrainServerApp:
             return _json_response({"status": "ok", "result": result})
         except Exception as exc:
             logger.exception(f"[dsrl_train_server] add_transition failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Transition ingestion failed"}, status=500)
 
     def handle_add_episode(self) -> Response:
         try:
@@ -1641,7 +1642,7 @@ class DSRLTrainServerApp:
             return _json_response({"status": "ok", "result": result})
         except Exception as exc:
             logger.exception(f"[dsrl_train_server] add_episode failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Episode ingestion failed"}, status=500)
 
     def handle_rollout_complete(self) -> Response:
         try:
@@ -1649,17 +1650,12 @@ class DSRLTrainServerApp:
             rollout_dir = payload.get("trajectory_dir")
             request_id = payload.get("request_id", "unknown")
             success = bool(payload.get("success", True))
-            model_trajectory_dirs = payload.get("model_trajectory_dirs") or []
-            human_trajectory_dirs = payload.get("human_trajectory_dirs") or []
+            model_trajectory_dirs = rollout_paths(payload.get("model_trajectory_dirs"))
+            human_trajectory_dirs = rollout_paths(payload.get("human_trajectory_dirs"))
             if not rollout_dir and not model_trajectory_dirs and not human_trajectory_dirs:
                 return _json_response({"status": "error", "message": "missing trajectory_dir"}, status=400)
             if rollout_dir:
-                rollout_dir = str(Path(str(rollout_dir)).expanduser().resolve())
-                if not Path(rollout_dir).exists():
-                    return _json_response(
-                        {"status": "error", "message": f"trajectory_dir not found: {rollout_dir}"},
-                        status=400,
-                    )
+                rollout_dir = str(rollout_tree(rollout_dir))
 
             with self.service._job_lock:
                 if self.service._busy:
@@ -1668,6 +1664,10 @@ class DSRLTrainServerApp:
 
             def _train_job() -> None:
                 try:
+                    if rollout_dir:
+                        rollout_tree(rollout_dir)
+                    rollout_paths(model_trajectory_dirs)
+                    rollout_paths(human_trajectory_dirs)
                     logger.info(
                         f"[dsrl_train_server] rollout_complete request_id={request_id} "
                         f"trajectory_dir={rollout_dir} "
@@ -1705,7 +1705,7 @@ class DSRLTrainServerApp:
                             "trajectory_dir": rollout_dir,
                             "model_trajectory_dirs": model_trajectory_dirs,
                             "human_trajectory_dirs": human_trajectory_dirs,
-                            "message": str(exc),
+                            "message": "Rollout training failed",
                         }
                 finally:
                     with self.service._job_lock:
@@ -1713,9 +1713,11 @@ class DSRLTrainServerApp:
 
             threading.Thread(target=_train_job, daemon=True).start()
             return _json_response({"status": "accepted", "request_id": request_id}, status=202)
+        except RolloutPathError:
+            return rollout_path_error_response()
         except Exception as exc:
             logger.exception(f"[dsrl_train_server] rollout_complete failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Rollout completion failed"}, status=500)
 
     def handle_train_step(self) -> Response:
         try:
@@ -1726,7 +1728,7 @@ class DSRLTrainServerApp:
             return _json_response({"status": "ok", "metrics": metrics})
         except Exception as exc:
             logger.exception(f"[dsrl_train_server] train_step failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Training step failed"}, status=500)
 
     @checkpoint_management
     def handle_save_checkpoint(self) -> Response:

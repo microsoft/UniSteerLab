@@ -32,6 +32,7 @@ from flask import Flask, Response, request
 from loguru import logger
 
 from src.dataset.dataset import get_traj_num_steps
+from src.tool.rollout_security import RolloutPathError, rollout_path_error_response, rollout_paths, rollout_tree
 from src.tool.checkpoint_security import (
     checkpoint_authorization_error,
     local_checkpoint_path,
@@ -1215,7 +1216,7 @@ class InferenceServer:
         except Exception as exc:
             logger.error(f"handle_register_rollout error: {exc}")
             return Response(
-                response=json.dumps({"status": "error", "message": str(exc)}),
+                response=json.dumps({"status": "error", "message": "Rollout registration failed"}),
                 status=500,
                 mimetype="application/json",
             )
@@ -1261,7 +1262,11 @@ class InferenceServer:
             trajectory_dir = data.get("trajectory_dir")
             success = bool(data.get("success", True))
             num_trajectories = int(data.get("num_trajectories", 0))
-            meta = {**(data.get("meta", {}) or {}), "success": success}
+            meta = {
+                **self.rollout_requests.get(request_id, {}).get("meta", {}),
+                **(data.get("meta", {}) or {}),
+                "success": success,
+            }
             logger.info(
                 f"Rollout complete: request_id={request_id}, "
                 f"dir={trajectory_dir}, success={success}, n_traj={num_trajectories}"
@@ -1280,6 +1285,14 @@ class InferenceServer:
             awr_pipeline_enabled = bool(self.awr_train_server_url)
             action_awr_enabled = self._uses_action_awr()
             noise_pipeline_enabled = bool(unisteer_pipeline_enabled or awr_pipeline_enabled or action_awr_enabled)
+            for key in (
+                "model_trajectory_dirs", "human_trajectory_dirs",
+                "dsrl_model_trajectory_dirs", "dsrl_human_trajectory_dirs",
+            ):
+                if key in data:
+                    data[key] = rollout_paths(data[key])
+                if key in meta:
+                    meta[key] = rollout_paths(meta[key])
 
             if self._is_remote_uri(str(trajectory_dir)):
                 if self._uses_nsl_ppo():
@@ -1289,9 +1302,12 @@ class InferenceServer:
                         "AWR rollout completion requires a local trajectory directory so the "
                         "infer server can partition model/human segments before upload"
                     )
-                final_train_dir = self._map_remote_to_train_dir(
+                mapped_train_dir = self._map_remote_to_train_dir(
                     str(trajectory_dir), self.rollout_upload_uri_prefix, self.rollout_train_dir_prefix
-                ) or str(trajectory_dir)
+                )
+                if mapped_train_dir is None:
+                    raise RolloutPathError("Remote rollout must map to a local directory in ROLLOUT_READ_ROOTS")
+                final_train_dir = str(rollout_tree(mapped_train_dir))
                 payload = {
                     "status": "completed" if (success or noise_pipeline_enabled) else "failed",
                     "trajectory_dir": final_train_dir,
@@ -1309,13 +1325,7 @@ class InferenceServer:
                     mimetype="application/json",
                 )
 
-            local_dir = Path(str(trajectory_dir)).expanduser().resolve()
-            if not local_dir.exists() or not local_dir.is_dir():
-                return Response(
-                    response=json.dumps({"status": "error", "message": f"trajectory_dir not found: {trajectory_dir}"}),
-                    status=400,
-                    mimetype="application/json",
-                )
+            local_dir = rollout_tree(trajectory_dir)
 
             discovered_traj_dirs = self._discover_rollout_trajectory_dirs(local_dir)
             if action_awr_enabled:
@@ -1452,6 +1462,7 @@ class InferenceServer:
 
                 def _scp_and_callback() -> None:
                     try:
+                        rollout_tree(local_dir)
                         if not self._ssh_mkdir_p(self.scp_train_target, str(train_root)):
                             raise RuntimeError("ssh mkdir for rollout scp target failed")
                         if not self._scp_copy(str(local_dir), f"{self.scp_train_target}:{str(train_root).rstrip('/')}/", recursive=True):
@@ -1460,10 +1471,16 @@ class InferenceServer:
                             self.rollout_requests[request_id].update({"status": "completed", "end_time": time.time()})
                         if self._rollout_callback is not None:
                             self._rollout_callback(request_id=request_id, trajectory_dir=train_dir, meta=self.rollout_requests[request_id])
+                    except RolloutPathError:
+                        with self._rollout_lock:
+                            self.rollout_requests[request_id].update({
+                                "status": "failed", "end_time": time.time(),
+                                "upload_error": "Rollout path validation failed",
+                            })
                     except Exception as exc:
                         logger.error(f"Rollout scp failed: request_id={request_id} err={exc}")
                         with self._rollout_lock:
-                            self.rollout_requests[request_id].update({"status": "failed", "end_time": time.time(), "upload_error": str(exc)})
+                            self.rollout_requests[request_id].update({"status": "failed", "end_time": time.time(), "upload_error": "Rollout upload failed"})
                         if self._rollout_callback is not None:
                             self._rollout_callback(request_id=request_id, trajectory_dir=str(local_dir), meta=self.rollout_requests[request_id])
 
@@ -1511,6 +1528,7 @@ class InferenceServer:
 
                 def _upload_and_callback() -> None:
                     try:
+                        rollout_tree(local_dir)
                         ok = self._azcopy_copy(str(local_dir), dest_uri, recursive=True)
                         if not ok:
                             raise RuntimeError("azcopy upload failed")
@@ -1518,10 +1536,16 @@ class InferenceServer:
                             self.rollout_requests[request_id].update({"status": "completed", "end_time": time.time()})
                         if self._rollout_callback is not None:
                             self._rollout_callback(request_id=request_id, trajectory_dir=train_dir, meta=self.rollout_requests[request_id])
+                    except RolloutPathError:
+                        with self._rollout_lock:
+                            self.rollout_requests[request_id].update({
+                                "status": "failed", "end_time": time.time(),
+                                "upload_error": "Rollout path validation failed",
+                            })
                     except Exception as exc:
                         logger.error(f"Rollout upload failed: request_id={request_id} err={exc}")
                         with self._rollout_lock:
-                            self.rollout_requests[request_id].update({"status": "failed", "end_time": time.time(), "upload_error": str(exc)})
+                            self.rollout_requests[request_id].update({"status": "failed", "end_time": time.time(), "upload_error": "Rollout upload failed"})
                         if self._rollout_callback is not None:
                             self._rollout_callback(request_id=request_id, trajectory_dir=str(local_dir), meta=self.rollout_requests[request_id])
 
@@ -1549,12 +1573,14 @@ class InferenceServer:
                 mimetype="application/json",
             )
 
+        except RolloutPathError:
+            return rollout_path_error_response()
         except Exception as exc:
             logger.error(f"Rollout complete handler error: {exc}")
             import traceback
             traceback.print_exc()
             return Response(
-                response=json.dumps({"status": "error", "message": str(exc)}),
+                response=json.dumps({"status": "error", "message": "Rollout completion failed"}),
                 status=500,
                 mimetype="application/json",
             )

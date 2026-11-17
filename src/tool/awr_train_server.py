@@ -19,6 +19,7 @@ import torch
 from flask import Flask, Response, request
 from loguru import logger
 from src.tool.checkpoint_security import checkpoint_management, checkpoint_tag, local_checkpoint_path
+from src.tool.rollout_security import RolloutPathError, rollout_path_error_response, rollout_paths
 
 try:
     from omegaconf import OmegaConf, open_dict
@@ -528,8 +529,8 @@ class AWRTrainServerApp:
         try:
             payload = request.get_json(force=True, silent=False) or {}
             request_id = str(payload.get("request_id") or f"awr_{int(time.time())}")
-            model_dirs = payload.get("model_trajectory_dirs") or []
-            human_dirs = payload.get("human_trajectory_dirs") or []
+            model_dirs = rollout_paths(payload.get("model_trajectory_dirs"))
+            human_dirs = rollout_paths(payload.get("human_trajectory_dirs"))
             if not model_dirs and not human_dirs:
                 raise ValueError(
                     "AWR rollout_complete requires model_trajectory_dirs or "
@@ -543,6 +544,8 @@ class AWRTrainServerApp:
 
             def train_job() -> None:
                 try:
+                    rollout_paths(model_dirs)
+                    rollout_paths(human_dirs)
                     result = self.service.train_mixed_rollout(
                         model_traj_dirs=[str(path) for path in model_dirs],
                         human_traj_dirs=[str(path) for path in human_dirs],
@@ -560,7 +563,7 @@ class AWRTrainServerApp:
                         self.service._last_job = {
                             "status": "error",
                             "request_id": request_id,
-                            "message": str(exc),
+                            "message": "Rollout training failed",
                         }
                 finally:
                     with self.service._job_lock:
@@ -568,9 +571,11 @@ class AWRTrainServerApp:
 
             threading.Thread(target=train_job, daemon=True).start()
             return _json_response({"status": "accepted", "request_id": request_id}, status=202)
+        except RolloutPathError:
+            return rollout_path_error_response()
         except Exception as exc:
             logger.exception(f"[awr_train_server] rollout_complete failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Rollout completion failed"}, status=500)
 
     def handle_train_step(self) -> Response:
         try:
@@ -582,7 +587,7 @@ class AWRTrainServerApp:
             return _json_response({"status": "ok", "metrics": metrics})
         except Exception as exc:
             logger.exception(f"[awr_train_server] train_step failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=500)
+            return _json_response({"status": "error", "message": "Training step failed"}, status=500)
 
     @checkpoint_management
     def handle_save_checkpoint(self) -> Response:

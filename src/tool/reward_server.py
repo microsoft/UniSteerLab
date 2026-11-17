@@ -61,6 +61,7 @@ except Exception:  # pragma: no cover - optional dependency for mock scoring
     Image = None
 
 from src.dataset.dataset import load_traj_image_sequence
+from src.tool.rollout_security import RolloutPathError, local_rollout_path, rollout_path_error_response, rollout_tree
 
 
 def _json_default(obj: Any) -> Any:
@@ -109,7 +110,9 @@ def _safe_float_list(values: Sequence[Any], name: str) -> List[float]:
 
 
 def _resolve_frame_paths(paths: Iterable[str]) -> List[str]:
-    out = [str(Path(p).expanduser().resolve()) for p in paths]
+    if not isinstance(paths, list):
+        raise RolloutPathError("frame_paths must be provided as a list")
+    out = [str(local_rollout_path(p, kind="file")) for p in paths]
     out = sorted(out, key=_natural_sort_key)
     if not out:
         raise ValueError("No frame paths resolved")
@@ -735,7 +738,7 @@ class RewardService:
                 self._process_request(req)
             except Exception as exc:
                 logger.exception(f"[reward_server] unexpected worker failure request_id={req.request_id}: {exc}")
-                self._mark_failed(req.request_id, str(exc))
+                self._mark_failed(req.request_id, "Reward processing failed")
             finally:
                 self.queue.task_done()
 
@@ -1019,6 +1022,17 @@ class RewardService:
         shaping = RewardShapingConfig.from_payload(payload.get("shaping"), self.default_shaping)
         metadata = dict(payload.get("metadata") or {})
 
+        payload = dict(payload)
+        video_path = payload.get("video_path")
+        if video_path:
+            video_path = str(local_rollout_path(video_path, kind="file"))
+            payload["video_path"] = video_path
+
+        trajectory_dir = payload.get("trajectory_dir")
+        if trajectory_dir:
+            trajectory_dir = str(rollout_tree(trajectory_dir))
+            payload["trajectory_dir"] = trajectory_dir
+
         frame_paths, frames_array = self._materialize_inputs(
             request_id=request_id,
             payload=payload,
@@ -1027,14 +1041,6 @@ class RewardService:
         frame_timestamps = payload.get("frame_timestamps") or []
         if frame_timestamps:
             frame_timestamps = _safe_float_list(frame_timestamps, "frame_timestamps")
-
-        video_path = payload.get("video_path")
-        if video_path:
-            video_path = str(Path(video_path).expanduser().resolve())
-
-        trajectory_dir = payload.get("trajectory_dir")
-        if trajectory_dir:
-            trajectory_dir = str(Path(trajectory_dir).expanduser().resolve())
 
         decision_indices = [int(i) for i in payload.get("decision_indices", [])]
 
@@ -1079,9 +1085,7 @@ class RewardService:
             return _resolve_frame_paths(payload["frame_paths"]), None
 
         if payload.get("trajectory_dir"):
-            traj_dir = Path(str(payload["trajectory_dir"])).expanduser().resolve()
-            if not traj_dir.is_dir():
-                raise FileNotFoundError(f"trajectory_dir not found: {traj_dir}")
+            traj_dir = rollout_tree(payload["trajectory_dir"])
             image_key = str(payload.get("image_key") or self.default_image_key)
             return [], self._load_traj_dir_frames_array(traj_dir, image_key)
 
@@ -1235,20 +1239,25 @@ class RewardServerApp:
                 },
                 status=202,
             )
+        except RolloutPathError:
+            return rollout_path_error_response()
         except FileExistsError as exc:
-            return _json_response({"status": "error", "message": str(exc)}, status=409)
+            logger.warning(f"[reward_server] duplicate submission: {exc}")
+            return _json_response({"status": "error", "message": "Request already exists"}, status=409)
         except Exception as exc:
             logger.exception(f"[reward_server] submit failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=400)
+            return _json_response({"status": "error", "message": "Reward submission failed"}, status=400)
 
     def handle_score_sync(self) -> Response:
         try:
             payload = self._parse_request_payload()
             result = self.service.score_sync(payload)
             return _json_response({"status": "completed", "result": result}, status=200)
+        except RolloutPathError:
+            return rollout_path_error_response()
         except Exception as exc:
             logger.exception(f"[reward_server] score_sync failed: {exc}")
-            return _json_response({"status": "error", "message": str(exc)}, status=400)
+            return _json_response({"status": "error", "message": "Reward scoring failed"}, status=400)
 
     def handle_status(self, request_id: str) -> Response:
         try:
