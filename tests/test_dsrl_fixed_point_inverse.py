@@ -61,6 +61,24 @@ def _invert(agent, target, *, fixed_point_iters):
 
 
 class FixedPointInverseTests(unittest.TestCase):
+    def test_openpi_policies_construct_with_locked_lerobot(self) -> None:
+        from omegaconf import OmegaConf
+
+        from src.model.OpenPi.pi0_original import build_pi0_config, PI0Policy
+        from src.model.OpenPi.pi05_original import build_pi05_config, PI05Policy
+
+        for builder, policy_cls in (
+            (build_pi0_config, PI0Policy),
+            (build_pi05_config, PI05Policy),
+        ):
+            with self.subTest(policy=policy_cls.__name__):
+                cfg = OmegaConf.create({"horizon_steps": 4, "use_bf16": True})
+                config = builder(cfg, device="cpu")
+                config.device = "meta"
+                with torch.device("meta"):
+                    policy = policy_cls(config)
+                self.assertEqual(next(policy.parameters()).dtype, torch.float32)
+
     def _check_round_trip(self, *, num_steps: int, fixed_point_iters: int) -> None:
         agent = _LinearFlowAgent(num_steps=num_steps)
         noise = torch.tensor([[[0.4]], [[-0.3]]], dtype=torch.float32)

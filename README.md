@@ -18,10 +18,17 @@ Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
 uv sync --locked
 ```
 
-`pyproject.toml` and `uv.lock` describe the active OpenPI environment.
-`requirements.txt` is the upstream legacy environment, not an equivalent
-installation path. GPU training, hardware drivers, model access, and
-platform-specific dependencies must be configured separately.
+`pyproject.toml` and `uv.lock` describe the supported OpenPI environment.
+The obsolete TensorFlow/RLDS `requirements.txt` installation path has been
+removed: its pinned dlimp/TensorFlow stack cannot resolve with security-patched
+protobuf. That unsupported snapshot remains available in Git history; it is
+not an alternative installation path.
+
+The locked environment uses PyTorch 2.13, torchvision 0.28, Pillow 13, and a
+fixed LeRobot revision compatible with these security updates. The Linux
+PyTorch wheels use CUDA 13.0; check NVIDIA driver compatibility before
+deployment. GPU training, hardware drivers, model access, and platform-specific
+dependencies must be configured separately.
 
 ## Configure your environment
 

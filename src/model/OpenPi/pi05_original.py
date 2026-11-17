@@ -170,7 +170,7 @@ def build_pi05_config(cfg: Any, *, device: str) -> PI05Config:
         ACTION: PolicyFeature(type=FeatureType.ACTION, shape=(action_dim,)),
     }
 
-    model_dtype = "bfloat16" if (bool(_cfg_get(cfg, "use_bf16", True)) and not config_device.startswith("cpu")) else "float32"
+    model_dtype = torch.bfloat16 if (bool(_cfg_get(cfg, "use_bf16", True)) and not config_device.startswith("cpu")) else torch.float32
     state_norm_mode = _to_lerobot_normalization_mode(
         _resolve_policy_normalization_mode(cfg, "state_normalization_mode", "QUANTILES")
     )
