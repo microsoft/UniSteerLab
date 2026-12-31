@@ -1,0 +1,519 @@
+schema_version: robotwin_multitask_manifest_v1
+split: train
+difficulty: hard
+formal: true
+name: beat_block_hammer_hard_train
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000000
+  instruction: With the left arm, grab the hammer for nails and hammer the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000001
+  instruction: Hold the yellow and black hammer grip then hit the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000003
+  instruction: Grab the medium-sized metal hammer, then hit the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000006
+  instruction: Pick the hammer with two-tone handle with the right arm and hit the
+    block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000008
+  instruction: Use the hammer with two-tone handle to beat after grabbing with the
+    right arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000009
+  instruction: Take the grippy handle hammer and hammer the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000010
+  instruction: Pick up the grippy handle hammer and strike the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000011
+  instruction: Pick the yellow and black hammer grip and smash the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000012
+  instruction: With the left arm, pick up the hammer for nails and strike the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000013
+  instruction: Lift the hammer with claw-shaped end, then beat the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000015
+  instruction: With the left arm, pick up the nail-driving hammer and strike the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000016
+  instruction: With the left arm, grab the silver hammer and hit the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000017
+  instruction: Use the left arm to grab the nail-driving hammer and beat
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000018
+  instruction: Use the left arm to grab the silver hammer and beat
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000020
+  instruction: Use the right arm to grab the grippy handle hammer and beat block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000021
+  instruction: Pick the black and yellow hammer grip with the right arm and hit the
+    block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000022
+  instruction: Grab the silver hammer, then strike the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000023
+  instruction: Utilize the right arm to hold the grippy handle hammer and strike.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000024
+  instruction: Hold the silver curved hammer head and pound the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000025
+  instruction: Use the right arm to take the yellow and black hammer grip and strike
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000026
+  instruction: Grab the black and yellow hammer grip to beat the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000027
+  instruction: Utilize the left arm to hold the grippy handle hammer and strike.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000030
+  instruction: Use the right arm to grab the plastic handle metal hammer and beat
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000033
+  instruction: Grip the grippy handle hammer firmly and hit the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000035
+  instruction: With the left arm, grab the black and yellow hammer grip and hit the
+    block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000037
+  instruction: Pick up the hammer for nails and strike the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000039
+  instruction: Grab the hammer for nails using the right arm and hit the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000040
+  instruction: Hold the hammer for nails and pound the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000043
+  instruction: With the left arm, grab the yellow and black hammer grip and hit the
+    block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000045
+  instruction: Use the right arm to grab the silver curved hammer head and beat block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000047
+  instruction: Pick up the black and yellow hammer grip with the left arm, strike
+    the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000048
+  instruction: Lift the hammer with two-tone handle and hit the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000049
+  instruction: Lift the silver curved hammer head, then beat the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000051
+  instruction: Pick up the black and yellow hammer grip and use it on the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000053
+  instruction: Pick the silver hammer with the left arm and hit the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000054
+  instruction: Grab the hammer with two-tone handle with the right arm and hit block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000055
+  instruction: With the right arm, grab the medium-sized metal hammer and hit the
+    block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000057
+  instruction: Take the handheld medium claw hammer and smash the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000059
+  instruction: Take the hammer for nails and smash the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000060
+  instruction: Use the silver curved hammer head to beat after grabbing with the right
+    arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000063
+  instruction: Grab the medium-sized metal hammer, then hit the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000064
+  instruction: Grab the black and yellow hammer grip with the left arm and hit the
+    block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000065
+  instruction: Lift the yellow and black hammer grip with the right arm then strike
+    block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000067
+  instruction: Catch the handheld medium claw hammer and use it on the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000068
+  instruction: Grab the grippy handle hammer and use it to hit
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000069
+  instruction: Grab the yellow and black hammer grip and use it to hit
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000070
+  instruction: Use the right arm to take the hammer for nails and strike
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000072
+  instruction: Grab the silver curved hammer head with the right arm and hit block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000074
+  instruction: Take the hammer with claw-shaped end and smash the block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 1
+  task_name: beat_block_hammer
+  task_config: demo_randomized
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 2000075
+  instruction: Pick up the hammer with two-tone handle and use it on the block
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: 9159727c86ebc49634c9f3ca6b71acdabb2dc25e4f3efaf972e0052c73141f2f

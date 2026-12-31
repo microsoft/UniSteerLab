@@ -1,0 +1,525 @@
+schema_version: robotwin_multitask_manifest_v1
+split: train
+difficulty: easy
+formal: true
+name: handover_block_easy_train
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100000
+  instruction: Place the red block onto the blue pad using the right arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100002
+  instruction: Use left arm to grab the block and hand it to the right.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100003
+  instruction: Lift, switch arms, and place the red block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100004
+  instruction: Hand over the red block to the right arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100006
+  instruction: Move the red block using the left arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100007
+  instruction: Grasp the red block with your left arm, transfer it into the right,
+    and place it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100008
+  instruction: Take the red block using the left arm and hand it over.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100009
+  instruction: Hand the red block to the right arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100011
+  instruction: Place the red block onto the blue pad using the right arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100012
+  instruction: Take the red block, pass it to the right arm, and drop it.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100013
+  instruction: Lift the red block with the left arm, shift it to the right arm, and
+    set it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100014
+  instruction: Hold the red block with the left arm and place it on the pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100015
+  instruction: Take the red block, pass it to the right arm, and drop it.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100016
+  instruction: With the left arm, grab the red block, pass it to the right, and set
+    it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100017
+  instruction: Move the red block using the left arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100019
+  instruction: Use left arm to grab the block and hand it to the right.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100020
+  instruction: The left arm should grab the red block, hand it to the right, and put
+    it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100021
+  instruction: Hand over the red block to the right arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100022
+  instruction: Take the red block and move it to the pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100023
+  instruction: Use left arm to grab the red block and place it on the pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100024
+  instruction: Grip the red block with the left arm and transfer it.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100025
+  instruction: Use the left arm to grab the red block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100026
+  instruction: Grab the red block on the table with the left arm, switch to the right
+    arm, and drop it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100028
+  instruction: Pick the red block with the left hand and pass it.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100029
+  instruction: Use the left arm to grasp the red block, transfer it to the right arm,
+    and set it down on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100030
+  instruction: Lift the red block with the left arm, pass it to the right arm, and
+    place it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100031
+  instruction: Grip the red block with the left arm and transfer it.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100032
+  instruction: Lift the red block from the table with the left arm, pass it to the
+    right arm, and place it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100033
+  instruction: Lift, switch arms, and place the red block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100034
+  instruction: Pass the red block from the left to the right.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100035
+  instruction: Hold the red block with the left arm and place it on the pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100036
+  instruction: Move the red block using the left arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100037
+  instruction: Move the red block from the left hand to the pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100038
+  instruction: Pick the red block from the table, switch it from the left arm to the
+    right, and place it down on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100039
+  instruction: Lift, switch arms, and place the red block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100040
+  instruction: Grab the red block, hand it to the right arm, then set it down.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100042
+  instruction: Take the red block, pass it to the right arm, and drop it.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100044
+  instruction: Pick up and handover the red block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100045
+  instruction: Use the left arm to grab the red block, hand it to the right arm, and
+    place it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100046
+  instruction: Grasp the block in your left arm, pass it into the right, and place
+    it onto the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100047
+  instruction: Hold the red block with the left arm and place it on the pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100048
+  instruction: Grab the red block on the table with the left arm, switch to the right
+    arm, and drop it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100049
+  instruction: Lift the block with the left arm, pass it to the right arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100050
+  instruction: Pick the red block from the table, switch it from the left arm to the
+    right, and place it down on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100051
+  instruction: Take the red block from the table using your left arm, hand it off
+    to the right one, and rest it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100052
+  instruction: Grab the red block on the table with the left arm, switch to the right
+    arm, and drop it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100053
+  instruction: Use left arm to grab the block and hand it to the right.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100054
+  instruction: Lift, switch arms, and place the red block.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100055
+  instruction: Grab the red block on the table with the left arm, switch to the right
+    arm, and drop it on the blue pad.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 8
+  task_name: handover_block
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 800
+  seed: 100056
+  instruction: Lift the block with the left arm, pass it to the right arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: e9893326abacd8984752935e7b42d74aa2443bd7deab52868b658bc518825b14

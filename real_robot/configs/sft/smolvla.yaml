@@ -1,0 +1,23 @@
+policy_type: smolvla
+init_ckpt: assets/smolvla
+policy_train_hparam_source: config
+action_lr: 1.0e-4
+action_weight_decay: 1.0e-10
+max_grad_norm: 10.0
+action_lr_scheduler:
+  warmup_steps: 1000
+  first_cycle_steps: 30000
+  min_lr: 2.5e-6
+global_batch_size: 32
+per_device_batch_size: 4
+max_updates_total: 30000
+save_optimizer_freq: 1000
+save_optimizer_on_final: true
+data:
+  finetune:
+    overwrite_stats: null
+    state_normalization_mode: MEAN_STD
+    action_normalization_mode: MEAN_STD
+    min_valid_action: 1
+    use_gripper_master: false
+    use_img_aug: false

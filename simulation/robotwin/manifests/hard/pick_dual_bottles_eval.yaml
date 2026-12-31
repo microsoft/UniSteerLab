@@ -1,0 +1,543 @@
+schema_version: robotwin_multitask_manifest_v1
+split: eval
+difficulty: hard
+formal: true
+name: pick_dual_bottles_hard_eval
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000000
+  instruction: Pick up the bottle with red screw cap and the green bottle simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000001
+  instruction: Pick up the brown bottle and the green bottle simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000003
+  instruction: Pick both the bottle with red screw cap and the green plastic bottle
+    with ridged bottom up in parallel.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000004
+  instruction: Lift the plastic soda bottle and the green bottle at the same time.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000006
+  instruction: 'Grasp both bottles in parallel: the plastic soda bottle and the green
+    plastic bottle with ridged bottom.'
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000007
+  instruction: Pick both the bottle with red screw cap and the green bottle with white
+    label up in parallel.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000008
+  instruction: Pick up the brown bottle and the green bottle with white label simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000009
+  instruction: Use one arm for the brown bottle and the other for the green plastic
+    bottle with ridged bottom.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000010
+  instruction: Use separate arms to pick the plastic soda bottle and the green bottle
+    with white label simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000012
+  instruction: Pick both the plastic soda bottle and the green plastic bottle with
+    ridged bottom up in parallel.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000013
+  instruction: Raise the bottle with red screw cap and the green bottle with white
+    label together.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000014
+  instruction: Take hold of the brown bottle and the green bottle at once.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000015
+  instruction: Pick both the plastic soda bottle and the green bottle up in parallel.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000016
+  instruction: Lift the brown bottle and the green bottle with white label at the
+    same time.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000017
+  instruction: Use separate arms to pick the brown bottle and the green plastic bottle
+    with ridged bottom simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000018
+  instruction: Pick up the plastic soda bottle and the green plastic bottle with ridged
+    bottom simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000019
+  instruction: Take hold of the plastic soda bottle and the green bottle at once.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000020
+  instruction: Raise the bottle with red screw cap and the green plastic bottle with
+    ridged bottom together.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000021
+  instruction: Grab the bottle with red screw cap and the green bottle with white
+    label together with both arms.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000022
+  instruction: 'Grasp both bottles in parallel: the brown bottle and the green bottle.'
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000023
+  instruction: Raise the brown bottle and the green bottle with white label together.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000024
+  instruction: Hold the brown bottle in one arm and the green plastic bottle with
+    ridged bottom in the other.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000025
+  instruction: Pick up the plastic soda bottle and the green plastic bottle with ridged
+    bottom simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000026
+  instruction: 'Grasp both bottles in parallel: the brown bottle and the green bottle.'
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000027
+  instruction: Pick both the brown bottle and the green plastic bottle with ridged
+    bottom up in parallel.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000029
+  instruction: Take hold of the brown bottle and the green plastic bottle with ridged
+    bottom at once.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000030
+  instruction: Hold the bottle with red screw cap in one arm and the green plastic
+    bottle with ridged bottom in the other.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000031
+  instruction: Take hold of the brown bottle and the green bottle at once.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000034
+  instruction: Use separate arms to pick the brown bottle and the green bottle simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000035
+  instruction: Use separate arms to pick the bottle with red screw cap and the green
+    bottle simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000036
+  instruction: Hold the brown bottle in one arm and the green plastic bottle with
+    ridged bottom in the other.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000037
+  instruction: Raise the bottle with red screw cap and the green bottle with white
+    label together.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000038
+  instruction: Use one arm for the brown bottle and the other for the green bottle
+    with white label.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000039
+  instruction: Hold the plastic soda bottle in one arm and the green plastic bottle
+    with ridged bottom in the other.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000040
+  instruction: Hold the plastic soda bottle in one arm and the green plastic bottle
+    with ridged bottom in the other.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000041
+  instruction: Pick up the plastic soda bottle and the green bottle simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000042
+  instruction: Use one arm for the plastic soda bottle and the other for the green
+    bottle with white label.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000043
+  instruction: Take hold of the brown bottle and the green plastic bottle with ridged
+    bottom at once.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000044
+  instruction: Use one arm for the plastic soda bottle and the other for the green
+    bottle.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000045
+  instruction: Lift the bottle with red screw cap and the green bottle with white
+    label at the same time.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000046
+  instruction: 'Grasp both bottles in parallel: the bottle with red screw cap and
+    the green bottle.'
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000047
+  instruction: 'Grasp both bottles in parallel: the bottle with red screw cap and
+    the green bottle with white label.'
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000048
+  instruction: Take hold of the plastic soda bottle and the green bottle at once.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000049
+  instruction: Pick both the bottle with red screw cap and the green bottle with white
+    label up in parallel.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000050
+  instruction: Lift the brown bottle and the green plastic bottle with ridged bottom
+    at the same time.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000051
+  instruction: Hold the plastic soda bottle in one arm and the green plastic bottle
+    with ridged bottom in the other.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000052
+  instruction: 'Grasp both bottles in parallel: the brown bottle and the green plastic
+    bottle with ridged bottom.'
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000054
+  instruction: Raise the brown bottle and the green plastic bottle with ridged bottom
+    together.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000055
+  instruction: Pick up the brown bottle and the green bottle simultaneously.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000056
+  instruction: Hold the brown bottle in one arm and the green bottle in the other.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: 30368150ec02c8112fceda2c1d512b04ed3b43a81308a73e00601c90779cd5de

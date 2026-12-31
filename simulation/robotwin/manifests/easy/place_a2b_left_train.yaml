@@ -1,0 +1,557 @@
+schema_version: robotwin_multitask_manifest_v1
+split: train
+difficulty: easy
+formal: true
+name: place_a2b_left_easy_train
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100000
+  instruction: Set the small blue soap directly to the left of the toycar with rounded
+    edges
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100001
+  instruction: Grab the bread block with light patches using the right arm and place
+    left of the compact oval-shaped mouse.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100002
+  instruction: Move the phone with smooth back panel to the left of the small office
+    stapler.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100003
+  instruction: Drop the bell with protruding knob on the left side of the mouse for
+    cursor control
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100004
+  instruction: Use the left arm and place the playingcards box with white accents
+    left of the yellow tea box with smooth surface.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100005
+  instruction: Place the black stapler with curved top left of the simple woodenblock
+    with slots using the right arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100007
+  instruction: Stick the mouse with two buttons and wheel on the left of the soap
+    with tan specks
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100008
+  instruction: With the left arm, move the colorful rubikscube to the left side of
+    the compact matte gray computer mouse.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100009
+  instruction: Place the cardboard tea-box left of the rectangular coffee box using
+    the left arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100010
+  instruction: Grab the brown box with coffee cup image using the right arm and move
+    left of the box with cards inside
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100012
+  instruction: Position the paper stapler with silver tray to the left of the rubikscube
+    made of square tiles
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100013
+  instruction: Using the right arm, set the coffee-box with Starbucks logo to the
+    left of the blue and gray toycar.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100015
+  instruction: Set the rubikscube with six colored faces directly to the left of the
+    tea-box with rectangular edges
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100016
+  instruction: Use the left arm to position the glass-faced phone left of the light
+    teal toycar with white roof
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100017
+  instruction: Drop the rounded bar of dark soap on the left side of the small rectangular
+    tea box
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100018
+  instruction: Using the left arm, move the rubikscube plastic and smooth left of
+    the pink car with purple windows.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100019
+  instruction: With the right arm, position the light brown coffee box left of the
+    small golden baked bread
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100020
+  instruction: Set the simple hand bell with black stand on the left side of the rubikscube
+    with six colored faces.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100021
+  instruction: With the left arm, position the small rectangular tea box left of the
+    white bell with black bottom.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100022
+  instruction: Using the right arm, put the solid yellow soap bar on left of the bread
+    with rounded top
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100023
+  instruction: Use the right arm and place the golden bread left of the rubikscube
+    with rotating rows and columns.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100024
+  instruction: Set the playingcards box with white symbols directly to the left of
+    the tea-box
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100025
+  instruction: Place the rubikscube colorful and compact left of the blue carton for
+    playingcards using the left arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100026
+  instruction: Set the compact oval-shaped mouse directly to the left of the black
+    tea-box with turquoise sides
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100027
+  instruction: Move the plastic toycar with smooth finish to the left of the flat-topped
+    bell.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100028
+  instruction: Using the left arm, set the beige cube with golden leaf patterns to
+    the left of the rounded bell with flat black part.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100029
+  instruction: Place the yellow-blue rubikscube left of the red cardboard tea-box
+    using the right arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100030
+  instruction: Set the medium light coffee box for holding on the left side of the
+    compact red stapler with silver accents.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100032
+  instruction: Place the stapler with smooth blue finish on the left of the smooth
+    dark gray computer mouse.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100033
+  instruction: Shift the rectangular bread soft inside leftward to the side of the
+    blue bell
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100034
+  instruction: Position the black tea-box to the left of the rubikscube cube shape
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100035
+  instruction: Place the multi-colored cube directly to the left of the handheld stapler.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100036
+  instruction: Grab the light brown coffee-box using the right arm and place it left
+    of the compact oval-shaped mouse.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100037
+  instruction: With the right arm, set the smooth tea box with print on the left of
+    the rubikscube with smooth plastic tiles.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100038
+  instruction: Using the left arm, move the stapler with smooth blue finish left of
+    the playingcards box with white accents.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100039
+  instruction: With the left arm, set the medium-sized bread on the left of the multi-camera
+    black phone.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100040
+  instruction: Move the handheld black stapler to the left of the blue playingcards
+    box
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100043
+  instruction: Set the brown coffee-box on the left side of the black playing cards
+    box.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100045
+  instruction: Using the left arm, place the rounded bar of dark soap on the left
+    of the compact rectangular phone
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100046
+  instruction: Use the right arm, move the compact blue stapler left of the rectangular
+    soap
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100047
+  instruction: Grab the palm-sized rectangular soap with the left arm and set left
+    of the toycar with dark gray windows
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100049
+  instruction: Use the left arm to position the modern design stapler left of the
+    red cuboid-shaped tea-box
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100051
+  instruction: Place the phone for calls and apps carefully to the bright red tea-box
+    with logo's left
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100052
+  instruction: Place the stapler with blue plastic handle to rest left of the dark
+    mouse with logo on top using the left arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100053
+  instruction: Shift the small lightweight blue stapler and position it left of the
+    woodenblock medium size smooth texture.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100054
+  instruction: Use the right arm to put the tea-box with white TEA text left of the
+    rectangular box for card storage
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100056
+  instruction: Put the bright blue smooth soap bar to the left of the lightweight
+    red stapler
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100057
+  instruction: Using the right arm, put the playingcards box with white symbols on
+    left of the smooth yellow rectangular soap bar
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100058
+  instruction: Use the left arm and place the smooth playingcards holder left of the
+    orange and brown coffee-box.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 20
+  task_name: place_a2b_left
+  task_config: demo_clean
+  runtime_eval_mode: false
+  horizon: 400
+  seed: 100059
+  instruction: Carefully position the light gray rectangular cleaning soap to the
+    left of the phone.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: 66981d286b9b2d9ac78727c321e26c3c5ab15e89b40f6fec2496b8a67efa04ea

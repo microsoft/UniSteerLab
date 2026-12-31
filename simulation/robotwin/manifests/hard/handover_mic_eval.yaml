@@ -1,0 +1,549 @@
+schema_version: robotwin_multitask_manifest_v1
+split: eval
+difficulty: hard
+formal: true
+name: handover_mic_hard_eval
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000002
+  instruction: Grab the long teal microphone with white grooves and pass it to the
+    other arm.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000003
+  instruction: Grab the lightweight handheld microphone from the table and pass it
+    over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000005
+  instruction: Pick up the switchable microphone with teal body and transfer it to
+    the other hand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000006
+  instruction: Pick up the teal microphone with white bottom and hand it over
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000008
+  instruction: Grab the microphone used for audio input from the table and pass it
+    across.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000009
+  instruction: Use one arm to hold the lightweight handheld microphone and hand it
+    over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000010
+  instruction: Pick up the teal microphone with white bottom and transfer it to the
+    other hand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000011
+  instruction: Grab the teal microphone with white bottom from the table and pass
+    it across.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000013
+  instruction: Grab the teal microphone with white bottom and pass it to the other
+    arm.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000014
+  instruction: Grab the black and white plastic microphone from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000016
+  instruction: Pick up the handheld microphone and hand it over
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000017
+  instruction: Grab the microphone with cylindrical handle from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000019
+  instruction: Grab the black and white plastic microphone and pass it to the other
+    arm.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000020
+  instruction: Grab the black and white plastic microphone from the table and pass
+    it across.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000021
+  instruction: Take hold of the black and white plastic microphone and hand it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000023
+  instruction: Use one arm to hold the switchable microphone with teal body and hand
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000025
+  instruction: Pick up the switchable microphone with teal body and hand it over
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000026
+  instruction: Use one arm to hold the switchable microphone with teal body and hand
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000028
+  instruction: Grab the handheld microphone from the table and pass it across.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000029
+  instruction: Use one arm to hold the teal microphone with white bottom and hand
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000030
+  instruction: Use one arm to hold the microphone with cylindrical handle and hand
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000032
+  instruction: Use one arm to hold the long teal microphone with white grooves and
+    hand it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000033
+  instruction: Use one arm to hold the black and white plastic microphone and hand
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000034
+  instruction: Grab the teal microphone with white bottom and pass it to the other
+    arm.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000035
+  instruction: Grab the switchable microphone with teal body from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000036
+  instruction: Grab the teal microphone with white bottom from the table and pass
+    it across.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000037
+  instruction: Grab the switchable microphone with teal body from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000038
+  instruction: Use one arm to hold the lightweight handheld microphone and hand it
+    over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000039
+  instruction: Grab the compact microphone with two parts from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000041
+  instruction: Grab the compact microphone with two parts from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000042
+  instruction: Pick up the lightweight handheld microphone and transfer it to the
+    other hand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000043
+  instruction: Pick up the long teal microphone with white grooves and transfer it
+    to the other hand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000044
+  instruction: Use one arm to hold the teal microphone with white bottom and hand
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000046
+  instruction: Grab the compact microphone with two parts from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000049
+  instruction: Grab the switchable microphone with teal body from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000050
+  instruction: Grab the switchable microphone with teal body from the table and pass
+    it across.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000051
+  instruction: Grab the compact microphone with two parts from the table and pass
+    it across.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000052
+  instruction: Use one arm to hold the long teal microphone with white grooves and
+    hand it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000053
+  instruction: Grab the lightweight handheld microphone and pass it to the other arm.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000055
+  instruction: Grab the long teal microphone with white grooves from the table and
+    pass it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000057
+  instruction: Pick up the black and white plastic microphone and hand it over
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000058
+  instruction: Grab the black and white plastic microphone from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000059
+  instruction: Grab the switchable microphone with teal body from the table and pass
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000060
+  instruction: Take hold of the black and white plastic microphone and hand it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000062
+  instruction: Take hold of the lightweight handheld microphone and hand it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000064
+  instruction: Use one arm to hold the switchable microphone with teal body and hand
+    it over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000065
+  instruction: Grab the teal microphone with white bottom and pass it to the other
+    arm.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000066
+  instruction: Grab the microphone used for audio input and pass it to the other arm.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000067
+  instruction: Grab the microphone used for audio input from the table and pass it
+    over.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 9
+  task_name: handover_mic
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 600
+  seed: 3000068
+  instruction: Grab the lightweight handheld microphone from the table and pass it
+    across.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: 75d538fb8189ff2340c1dd26a68b577a43197e3bfc2a8412ddfe983a7b82922e

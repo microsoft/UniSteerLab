@@ -1,0 +1,558 @@
+schema_version: robotwin_multitask_manifest_v1
+split: eval
+difficulty: easy
+formal: true
+name: pick_dual_bottles_easy_eval
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000000
+  instruction: Use each arm to grab one of the hand-sized soda bottle and the handheld
+    green bottle.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000001
+  instruction: Pick up the medium dark brown bottle and the medium green bottle in
+    one synchronized motion.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000002
+  instruction: Pick up both the dark drink bottle with logo and the medium green bottle
+    with capped neck using separate arms.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000003
+  instruction: Raise both the bottle with white neck and red top and the plastic bottle
+    simultaneously.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000004
+  instruction: Lift the red-capped bottle with one arm and the smooth green plastic
+    bottle with the other.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000005
+  instruction: Use one arm for the medium dark brown bottle and the other for the
+    bottle with ridges near base.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000006
+  instruction: Pick up both the narrow-necked bottle and the medium green bottle with
+    capped neck using separate arms.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000007
+  instruction: Grasp both bottles, the red-capped bottle and the bottle with white
+    printed label, simultaneously.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000008
+  instruction: Use one arm for the red-capped bottle and the other for the bottle
+    with rounded neck.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000009
+  instruction: Use each arm to grab one of the long thin bottle and the green bottle
+    with indented base.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000011
+  instruction: Lift the bottle with white neck and red top and the green bottle with
+    indented base together with both arms.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000012
+  instruction: Reach for the plastic drink bottle and the medium green bottle with
+    capped neck with both arms simultaneously.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000013
+  instruction: Grab the brown bottle with red label and the medium-sized green bottle
+    together.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000014
+  instruction: Grasp the Coca-Cola bottle and the handheld green bottle at the same
+    time.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000015
+  instruction: Pick the dark drink bottle with logo as the other arm picks the bottle
+    with ridges near base.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000016
+  instruction: Use both arms to lift the bottle with ridges on bottom and the handheld
+    green bottle together.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000017
+  instruction: Hold both the brown bottle with red label and the medium green bottle,
+    one in each arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000018
+  instruction: Lift the narrow-necked bottle and the plastic bottle together with
+    both arms.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000019
+  instruction: Pick the bottle with ridges on bottom as the other arm picks the green
+    bottle with indented base.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000020
+  instruction: Pick the brown bottle with red label as the other arm picks the smooth
+    green plastic bottle.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000021
+  instruction: Use each arm to secure one bottle, the plastic drink bottle and the
+    handheld green bottle.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000022
+  instruction: Lift the long thin bottle with one arm and the medium green bottle
+    with capped neck with the other.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000023
+  instruction: Lift the two bottles the brown bottle with red label and the bottle
+    with white printed label together.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000025
+  instruction: Use both arms to lift the medium dark brown bottle and the bottle with
+    ridges near base together.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000026
+  instruction: Grab the narrow-necked bottle and the green bottle with indented base
+    together.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000027
+  instruction: Hold both the bottle with white neck and red top and the bottle with
+    narrow top, one in each arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000028
+  instruction: Hold both the smooth bottle with red lid and the bottle with ridges
+    near base, one in each arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000029
+  instruction: 'Each arm should lift one bottle: the Coca-Cola bottle and the bottle
+    with rounded neck.'
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000031
+  instruction: 'Each arm should lift one bottle: the hand-sized soda bottle and the
+    medium-sized green bottle.'
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000032
+  instruction: 'Each arm should lift one bottle: the narrow-necked bottle and the
+    bottle with rounded neck.'
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000033
+  instruction: Catch the medium dark brown bottle and the handheld green bottle in
+    parallel.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000034
+  instruction: Use both arms together to pick the smooth bottle with red lid and the
+    bottle with white printed label.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000035
+  instruction: Catch the medium dark brown bottle and the bottle with ridges near
+    base in parallel.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000036
+  instruction: Use each arm to secure one bottle, the plastic drink bottle and the
+    green bottle with indented base.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000037
+  instruction: Lift the hand-sized soda bottle with one arm and the bottle with ridges
+    near base with the other.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000038
+  instruction: Pick the brown bottle with red label as the other arm picks the plastic
+    bottle.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000039
+  instruction: Raise both bottles together, the brown bottle with red label and the
+    bottle with ridges near base.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000040
+  instruction: Grasp the smooth bottle with red lid and the medium green bottle at
+    the same time.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000041
+  instruction: Simultaneously grasp and lift the dark drink bottle with logo and the
+    bottle with rounded neck.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000042
+  instruction: Lift the smooth bottle with red lid with one arm and the green bottle
+    with indented base with the other.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000043
+  instruction: Raise both bottles together, the Coca-Cola bottle and the medium-sized
+    green bottle.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000044
+  instruction: Lift the bottle with ridges on bottom with one arm and the bottle with
+    ridges near base with the other.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000045
+  instruction: Raise the brown bottle with red label and the plastic bottle at the
+    same time.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000046
+  instruction: Secure the bottle with ridges on bottom and the handheld green bottle
+    simultaneously with separate arms.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000047
+  instruction: Take hold of the plastic drink bottle and the bottle with rounded neck
+    at once.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000048
+  instruction: Use both arms to lift the hand-sized soda bottle and the medium green
+    bottle with capped neck together.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000049
+  instruction: Use each arm to grab one of the Coca-Cola bottle and the medium green
+    bottle with capped neck.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000050
+  instruction: Take the narrow-necked bottle and the medium-sized green bottle together,
+    one per arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000051
+  instruction: Use each arm to grab one of the Coca-Cola bottle and the bottle with
+    rounded neck.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 19
+  task_name: pick_dual_bottles
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000052
+  instruction: Catch the long thin bottle and the bottle with narrow top in parallel.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: 9183ddf55876a1276ea63aae994751f12342d6192191594d6e1e1f97e899af60

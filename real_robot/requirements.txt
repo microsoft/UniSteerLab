@@ -1,0 +1,16 @@
+# Python 3.12, Linux
+lerobot[smolvla] @ git+https://github.com/huggingface/lerobot.git@c8ce413d738da15a2eed2d0832315779ea28cbf9
+torch==2.10.0
+torchvision==0.25.0
+numpy==2.2.6
+transformers==5.5.4
+safetensors==0.7.0
+omegaconf==2.3.0
+loguru==0.7.3
+msgpack==1.2.4
+pillow
+einops==0.8.2
+pytest>=8
+matplotlib
+sentencepiece
+protobuf
