@@ -1,7 +1,7 @@
 # Python dependencies for the NSL learner in the RoboTwin environment.
 # Install simulator assets and native planning dependencies separately.
 lerobot[smolvla] @ git+https://github.com/huggingface/lerobot.git@0f1c9b08512487f8f7e51c025f3d8a0ac36b49d8
-torch==2.10.0
+torch==2.13.0
 torchvision==0.25.0
 transformers==5.3.0
 numpy==2.2.6
