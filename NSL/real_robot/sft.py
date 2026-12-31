@@ -14,8 +14,8 @@ import numpy as np
 import torch
 from omegaconf import OmegaConf
 
-from src.config import _select_model, require_finite
-from src.trainer.SFTTrainer import SFTTrainer
+from nsl_robot.config import _select_model, require_finite
+from nsl_robot.trainer.SFTTrainer import SFTTrainer
 
 
 def training_config(custom, *, model=None):

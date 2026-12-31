@@ -5,11 +5,11 @@ import pytest
 import torch
 from omegaconf import OmegaConf
 
-from src.config import load_learner_config
-from src.rl.distributions import gaussian_statistics
-from src.trainer.PPOTrainer import PPOConfig
-from src.trainer.SACTrainer import SACConfig
-from src.rounds import (
+from nsl_robot.config import load_learner_config
+from nsl_robot.rl.distributions import gaussian_statistics
+from nsl_robot.trainer.PPOTrainer import PPOConfig
+from nsl_robot.trainer.SACTrainer import SACConfig
+from nsl_robot.rounds import (
     collect_decision,
     load_episode,
     make_trainer,

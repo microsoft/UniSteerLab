@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 import torch
 
-from src.services import Infer, Train
+from nsl_robot.services import Infer, Train
 from test_services import post, running
 from test_smolvla import checkpoint, setup_config  # noqa: F401
 from test_unisteer import rollout
@@ -44,7 +44,7 @@ def wait(port, rid):
 
 
 def test_publish_after_training(checkpoint, tmp_path, monkeypatch):  # noqa: F811
-    from src.rounds import update_round
+    from nsl_robot.rounds import update_round
 
     cfg = setup_config("awr", tmp_path)
     train = Train(cfg, tmp_path / "train")
@@ -57,7 +57,7 @@ def test_publish_after_training(checkpoint, tmp_path, monkeypatch):  # noqa: F81
         assert resume.wait(5)
         return update_round(*args)
 
-    monkeypatch.setattr("src.services.update_round", pause)
+    monkeypatch.setattr("nsl_robot.services.update_round", pause)
     rid = "round #1"
     body = json.dumps({"trajectory_dir": "mixed", "request_id": rid})
     with running(train) as remote:
@@ -103,7 +103,7 @@ def test_async_failure_retry(checkpoint, tmp_path, monkeypatch):  # noqa: F811
                 raise RuntimeError("update failed")
 
             with monkeypatch.context() as patch:
-                patch.setattr("src.services.update_round", fail)
+                patch.setattr("nsl_robot.services.update_round", fail)
                 post(port, "/rollout_complete", request, 202)
                 result = wait(port, "retry")
                 assert result["status"] == "failed" and "update failed" in result["error"]
@@ -113,8 +113,8 @@ def test_async_failure_retry(checkpoint, tmp_path, monkeypatch):  # noqa: F811
 
 
 def test_inverse_across_segments(checkpoint, tmp_path, monkeypatch):  # noqa: F811
-    from src.inverse.pipeline import infer_actor_target_entries_from_tensor_views as invert
-    from src.rounds import human_episode
+    from nsl_robot.inverse.pipeline import infer_actor_target_entries_from_tensor_views as invert
+    from nsl_robot.rounds import human_episode
 
     cfg = setup_config("awr", tmp_path)
     cfg.dsrl_inverse_sft.sample_batch_size = 3
@@ -135,7 +135,7 @@ def test_inverse_across_segments(checkpoint, tmp_path, monkeypatch):  # noqa: F8
             for span in [(1, 5), (6, 10)]
         ]
         monkeypatch.setattr(
-            "src.inverse.pipeline.infer_actor_target_entries_from_tensor_views", trace
+            "nsl_robot.inverse.pipeline.infer_actor_target_entries_from_tensor_views", trace
         )
         infer.complete({"trajectory_dir": "mixed", "request_id": "batch"})
     assert batches == [3, 1]
@@ -170,7 +170,7 @@ def test_assets_by_content(checkpoint, tmp_path):  # noqa: F811
 
 
 def test_recover_in_flight_publication(checkpoint, tmp_path, monkeypatch):  # noqa: F811
-    from src.rounds import update_round
+    from nsl_robot.rounds import update_round
 
     cfg = setup_config("awr", tmp_path)
     train = Train(cfg, tmp_path / "train")
@@ -182,7 +182,7 @@ def test_recover_in_flight_publication(checkpoint, tmp_path, monkeypatch):  # no
         assert resume.wait(10)
         return update_round(*args)
 
-    monkeypatch.setattr("src.services.update_round", pause)
+    monkeypatch.setattr("nsl_robot.services.update_round", pause)
     with running(train) as remote:
         infer = Infer(cfg, root, remote)
         infer.complete({"trajectory_dir": "mixed", "request_id": "r1", "wait": False})
@@ -217,8 +217,8 @@ def test_assets_change_before_first_inversion(checkpoint, tmp_path):  # noqa: F8
 def test_offline_batches_takeovers_and_demos(checkpoint, tmp_path, monkeypatch):  # noqa: F811
     import train
 
-    from src.inverse.pipeline import infer_actor_target_entries_from_tensor_views as invert
-    from src.rounds import make_trainer
+    from nsl_robot.inverse.pipeline import infer_actor_target_entries_from_tensor_views as invert
+    from nsl_robot.rounds import make_trainer
 
     cfg = setup_config("awr", tmp_path)
     cfg.dsrl_inverse_sft.sample_batch_size = 3
@@ -232,7 +232,7 @@ def test_offline_batches_takeovers_and_demos(checkpoint, tmp_path, monkeypatch):
         return invert(**kwargs)
 
     monkeypatch.setattr("train.load_config", lambda parser, args: cfg)
-    monkeypatch.setattr("src.inverse.pipeline.infer_actor_target_entries_from_tensor_views", trace)
+    monkeypatch.setattr("nsl_robot.inverse.pipeline.infer_actor_target_entries_from_tensor_views", trace)
     train.main(
         [
             "awr",

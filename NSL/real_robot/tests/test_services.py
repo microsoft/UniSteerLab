@@ -10,7 +10,7 @@ import pytest
 import torch
 from PIL import Image
 
-from src.services import Infer, Train, server
+from nsl_robot.services import Infer, Train, server
 from test_smolvla import checkpoint, observation, setup_config  # noqa: F401
 
 
@@ -128,7 +128,7 @@ def test_services(name, checkpoint, tmp_path):  # noqa: F811
 def test_pi0_sync_rejects_pi05(monkeypatch, tmp_path):
     from test_round import small_config
 
-    monkeypatch.setattr("src.services.InferenceAgent", lambda cfg: None)
+    monkeypatch.setattr("nsl_robot.services.InferenceAgent", lambda cfg: None)
     learner = Train(small_config("ppo", "pi0"), tmp_path / "train")
     with running(learner) as remote:
         Infer(small_config("ppo", "pi0"), tmp_path, remote)

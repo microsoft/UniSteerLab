@@ -3,8 +3,8 @@
 import argparse
 from pathlib import Path
 
-from src.config import load_learner_config
-from src.services import Infer, Train, server
+from nsl_robot.config import load_learner_config
+from nsl_robot.services import Infer, Train, server
 
 
 def main():

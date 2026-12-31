@@ -10,9 +10,9 @@ import pytest
 import torch
 from PIL import Image
 
-from src.dataset.trajectory import load_traj_image_sequence
-from src.rounds import load_episode, make_trainer, update_round
-from src.services import Infer, Train
+from nsl_robot.dataset.trajectory import load_traj_image_sequence
+from nsl_robot.rounds import load_episode, make_trainer, update_round
+from nsl_robot.services import Infer, Train
 from test_services import post, running
 from test_smolvla import checkpoint, observation, setup_config  # noqa: F401
 
@@ -45,7 +45,7 @@ def write_sidecar(path, steps):
 
 
 def test_convert_and_load(tmp_path):
-    from src.tool.prepare_data import prepare_data
+    from nsl_robot.tool.prepare_data import prepare_data
 
     path = rollout(tmp_path / "demo", (1, 1, 1), ())
     (path / "primary.npy").unlink()
@@ -61,7 +61,7 @@ def test_convert_and_load(tmp_path):
 
 
 def test_preserve_legacy_records(tmp_path):
-    from src.rounds import load_episodes
+    from nsl_robot.rounds import load_episodes
 
     path = rollout(tmp_path / "demo")
     episodes = load_episodes(path)
@@ -82,7 +82,7 @@ def test_preserve_legacy_records(tmp_path):
     "mask", [[1, 0], [0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1], [0, 1, 0, 0, 0, 0]]
 )
 def test_invalid_ownership(tmp_path, mask):
-    from src.rounds import load_episodes
+    from nsl_robot.rounds import load_episodes
 
     path = rollout(tmp_path / "bad")
     np.save(path / "is_human.npy", mask)
@@ -91,8 +91,8 @@ def test_invalid_ownership(tmp_path, mask):
 
 
 def test_pure_human_mask(checkpoint, tmp_path):  # noqa: F811
-    from src.agent.inference_agent import InferenceAgent
-    from src.rounds import human_episode
+    from nsl_robot.agent.inference_agent import InferenceAgent
+    from nsl_robot.rounds import human_episode
 
     cfg = setup_config("awr", tmp_path)
     path = rollout(tmp_path / "manual", (1, 1, 1, 1), ())
@@ -178,7 +178,7 @@ def test_legacy_client(name, checkpoint, tmp_path):  # noqa: F811
 
 
 def test_sft_takeover_windows(tmp_path):
-    from src.dataset.dataset import FinetuneDataset
+    from nsl_robot.dataset.dataset import FinetuneDataset
 
     path = rollout(tmp_path / "mixed", (0, 1, 1, 0, 1, 0), (0, 3, 5))
     (tmp_path / ".unisteer_segments").mkdir()
@@ -200,7 +200,7 @@ def test_sft_takeover_windows(tmp_path):
 
 
 def test_legacy_hierarchy_and_validation(tmp_path):
-    from src.rounds import load_episodes
+    from nsl_robot.rounds import load_episodes
 
     path = rollout(tmp_path / "day1" / "round" / "trial")
     rollout(tmp_path / ".unisteer_segments" / "trial")
@@ -239,8 +239,8 @@ def test_legacy_hierarchy_and_validation(tmp_path):
     ],
 )
 def test_takeover_outcomes(checkpoint, tmp_path, flags, decisions, success, reset, expected):  # noqa: F811
-    from src.agent.inference_agent import InferenceAgent
-    from src.rounds import load_episodes, human_episode
+    from nsl_robot.agent.inference_agent import InferenceAgent
+    from nsl_robot.rounds import load_episodes, human_episode
 
     cfg = setup_config("awr", tmp_path)
     agent, trainer = InferenceAgent(cfg), make_trainer(cfg)
@@ -268,8 +268,8 @@ def test_takeover_outcomes(checkpoint, tmp_path, flags, decisions, success, rese
 
 
 def test_reset_at_end_of_human_takeover(checkpoint, tmp_path):  # noqa: F811
-    from src.agent.inference_agent import InferenceAgent
-    from src.rounds import human_episode, load_episodes
+    from nsl_robot.agent.inference_agent import InferenceAgent
+    from nsl_robot.rounds import human_episode, load_episodes
 
     cfg = setup_config("awr", tmp_path)
     agent, trainer = InferenceAgent(cfg), make_trainer(cfg)
@@ -283,7 +283,7 @@ def test_reset_at_end_of_human_takeover(checkpoint, tmp_path):  # noqa: F811
 
 
 def test_unlabeled_controller_is_rejected(tmp_path):
-    from src.rounds import load_episodes
+    from nsl_robot.rounds import load_episodes
 
     path = rollout(tmp_path / "model", (0, 0), ())
     (path / "is_human.npy").unlink()
@@ -306,7 +306,7 @@ def test_corrupt_jpegs_do_not_leave_cache(tmp_path):
 
 
 def test_invalid_ownership_values(tmp_path):
-    from src.dataset.ownership import load_ownership
+    from nsl_robot.dataset.ownership import load_ownership
 
     path = rollout(tmp_path / "input")
     assert load_ownership(path).tolist() == [False, False, True, True, False, False]
@@ -365,8 +365,8 @@ def test_raw_arrays_with_policy_crops(tmp_path):
 
 
 def test_empty_controller_sidecar_for_human(checkpoint, tmp_path):  # noqa: F811
-    from src.agent.inference_agent import InferenceAgent
-    from src.rounds import load_episodes, human_episode
+    from nsl_robot.agent.inference_agent import InferenceAgent
+    from nsl_robot.rounds import load_episodes, human_episode
 
     path = rollout(tmp_path / "old", (1, 1, 1), ())
     (path / "dsrl_episode.msgpack").write_bytes(msgpack.packb(dict(steps=[], decision_indices=[])))
@@ -382,8 +382,8 @@ def test_empty_controller_sidecar_for_human(checkpoint, tmp_path):  # noqa: F811
 
 
 def test_only_complete_takeovers_override_failure(checkpoint, tmp_path):  # noqa: F811
-    from src.agent.inference_agent import InferenceAgent
-    from src.rounds import human_episode
+    from nsl_robot.agent.inference_agent import InferenceAgent
+    from nsl_robot.rounds import human_episode
 
     cfg = setup_config("awr", tmp_path)
     agent, trainer = InferenceAgent(cfg), make_trainer(cfg)
@@ -398,8 +398,8 @@ def test_only_complete_takeovers_override_failure(checkpoint, tmp_path):  # noqa
 
 
 def test_train_inverts_takeovers_once(checkpoint, tmp_path, monkeypatch):  # noqa: F811
-    from src.agent.inference_agent import InferenceAgent
-    from src.rounds import human_episode
+    from nsl_robot.agent.inference_agent import InferenceAgent
+    from nsl_robot.rounds import human_episode
 
     cfg = setup_config("awr", tmp_path)
     learner = Train(cfg, tmp_path / "train")
@@ -484,7 +484,7 @@ def test_reject_incomplete_demo_before_inversion(checkpoint, tmp_path):  # noqa:
 
     from safetensors.numpy import save
 
-    from src.inverse.samples import read_demo
+    from nsl_robot.inverse.samples import read_demo
 
     cfg = setup_config("awr", tmp_path)
     learner = Train(cfg, tmp_path / "train")

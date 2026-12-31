@@ -9,9 +9,9 @@ import pytest
 from omegaconf import OmegaConf
 import torch
 
-from src.model.noise import DsrlNoiseLayout
-from src.trainer.AWRTrainer import AWRTrainer
-from src.rounds import human_episode
+from nsl_robot.model.noise import DsrlNoiseLayout
+from nsl_robot.trainer.AWRTrainer import AWRTrainer
+from nsl_robot.rounds import human_episode
 
 
 class ConditionedFlow:
@@ -135,7 +135,7 @@ def make_inverse_data(root):
 
 
 def test_unreleased_refinement_cannot_silently_change_targets():
-    from src.inverse.config import resolve_target_build_settings
+    from nsl_robot.inverse.config import resolve_target_build_settings
 
     with pytest.raises(ValueError, match="fixed-point"):
         resolve_target_build_settings({"dsrl_inverse_sft": {"refine": {"enabled": True}}})

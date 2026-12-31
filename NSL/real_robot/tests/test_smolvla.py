@@ -17,9 +17,9 @@ from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import Whitespace
 from transformers import PreTrainedTokenizerFast, SmolVLMConfig
 
-from src.agent.inference_agent import InferenceAgent
-from src.config import load_learner_config
-from src.rounds import human_episode, make_trainer, predict_chunk, update_round
+from nsl_robot.agent.inference_agent import InferenceAgent
+from nsl_robot.config import load_learner_config
+from nsl_robot.rounds import human_episode, make_trainer, predict_chunk, update_round
 from train import parse_args
 
 
@@ -273,8 +273,8 @@ def test_padded_prefix_and_checkpoint_formats(checkpoint, tmp_path):
 def test_pi05_still_uses_its_own_processor(monkeypatch):
     from lerobot.processor.pipeline import IdentityProcessorStep
 
-    from src.model.OpenPi import pi05_original
-    from src.model.policy_adapter import build_policy_adapter
+    from nsl_robot.model.OpenPi import pi05_original
+    from nsl_robot.model.policy_adapter import build_policy_adapter
 
     monkeypatch.setattr(
         pi05_original, "TokenizerProcessorStep", lambda **_: IdentityProcessorStep()
@@ -289,7 +289,7 @@ def test_pi05_still_uses_its_own_processor(monkeypatch):
 
 
 def track_full_sft(monkeypatch):
-    from src.trainer.SFTTrainer import SFTTrainer
+    from nsl_robot.trainer.SFTTrainer import SFTTrainer
 
     updated = set()
     original_step = SFTTrainer._complete_optimizer_step
@@ -349,11 +349,11 @@ def test_openpi_sft_and_inference(model, monkeypatch, tmp_path):
     updated = track_full_sft(monkeypatch)
     if model == "pi0":
         from lerobot.policies.pi0 import modeling_pi0 as pi
-        from src.model.OpenPi.pi0_original import build_pi0_config as build_config
+        from nsl_robot.model.OpenPi.pi0_original import build_pi0_config as build_config
         policy_class = pi.PI0Policy
     else:
         from lerobot.policies.pi05 import modeling_pi05 as pi
-        from src.model.OpenPi.pi05_original import build_pi05_config as build_config
+        from nsl_robot.model.OpenPi.pi05_original import build_pi05_config as build_config
         policy_class = pi.PI05Policy
     from sft import finetune
     from test_round import small_config
@@ -430,7 +430,7 @@ def small_sft_config(tmp_path):
 
 
 def test_sft_accumulation_eval_resume(checkpoint, tmp_path):
-    from src.trainer.SFTTrainer import SFTTrainer
+    from nsl_robot.trainer.SFTTrainer import SFTTrainer
 
     cfg = small_sft_config(tmp_path)
     cfg.max_updates_total = 1
@@ -464,7 +464,7 @@ def test_sft_accumulation_eval_resume(checkpoint, tmp_path):
 
 
 def test_sft_rollout(checkpoint, tmp_path):
-    from src.trainer.SFTTrainer import SFTTrainer
+    from nsl_robot.trainer.SFTTrainer import SFTTrainer
 
     cfg = small_sft_config(tmp_path)
     offline = tmp_path / "offline"
@@ -486,7 +486,7 @@ def test_sft_rollout(checkpoint, tmp_path):
 
 @pytest.mark.parametrize("freeze_vision", [True, False])
 def test_sft_epoch_partial_batch_and_expert_mode(checkpoint, tmp_path, freeze_vision):
-    from src.trainer.SFTTrainer import SFTTrainer
+    from nsl_robot.trainer.SFTTrainer import SFTTrainer
 
     cfg = small_sft_config(tmp_path)
     cfg.train_vlm = False

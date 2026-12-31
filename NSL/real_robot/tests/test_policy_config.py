@@ -2,8 +2,8 @@
 
 import pytest
 
-from src.config import load_learner_config
-from src.model.policy_config import (
+from nsl_robot.config import load_learner_config
+from nsl_robot.model.policy_config import (
     has_explicit_policy_type,
     resolve_actor_state_dim,
     resolve_policy_type,

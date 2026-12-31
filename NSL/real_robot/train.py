@@ -7,9 +7,9 @@ import os
 import tempfile
 from pathlib import Path
 
-from src.config import load_learner_config
-from src.inverse.pipeline import invert_demos, prepare_episodes
-from src.rounds import load_episodes, make_trainer, read_human, update_round
+from nsl_robot.config import load_learner_config
+from nsl_robot.inverse.pipeline import invert_demos, prepare_episodes
+from nsl_robot.rounds import load_episodes, make_trainer, read_human, update_round
 
 
 def parse_args(argv):
@@ -66,7 +66,7 @@ def main(argv=None):
     if not args.init:
 
         def invert(demos):
-            from src.agent.inference_agent import InferenceAgent
+            from nsl_robot.agent.inference_agent import InferenceAgent
 
             return invert_demos(cfg, InferenceAgent(cfg), trainer, demos)
 

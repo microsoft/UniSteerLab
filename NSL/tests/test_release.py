@@ -40,7 +40,7 @@ class ReleaseTests(unittest.TestCase):
                     )
 
     def test_public_entrypoints(self):
-        trainers = ROOT / "real_robot/src/trainer"
+        trainers = ROOT / "real_robot/nsl_robot/trainer"
         self.assertEqual(
             {p.stem for p in trainers.glob("*Trainer.py")},
             {name.upper() + "Trainer" for name in ALGORITHMS} | {"SFTTrainer"},
@@ -61,7 +61,8 @@ class ReleaseTests(unittest.TestCase):
         )
         for target in TARGETS:
             base = ROOT / target
-            folders = ("src", "configs", "tests", "manifests", "scripts")
+            package = "nsl_robot" if target == "real_robot" else "src"
+            folders = (package, "configs", "tests", "manifests", "scripts")
             for path in chain(base.glob("*.*"), *((base / name).rglob("*") for name in folders)):
                 rel = path.relative_to(base)
                 if "__pycache__" in rel.parts:
@@ -95,8 +96,9 @@ class ReleaseTests(unittest.TestCase):
                     if (
                         isinstance(node, ast.ImportFrom)
                         and node.module
-                        and node.module.startswith("src.")
+                        and node.module.startswith(("src.", "nsl_robot."))
                     ):
+                        self.assertEqual(node.module.split(".")[0], package, rel)
                         mod = base.joinpath(*node.module.split("."))
                         self.assertTrue(
                             mod.is_dir() or mod.with_suffix(".py").exists(),

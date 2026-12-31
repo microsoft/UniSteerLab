@@ -67,9 +67,9 @@ All three models need the training statistics file `dataset_statistics_train.jso
 The following Python interface is intended for an existing data collector. Load the learner once per round. For each decision, pass batched uint8 RGB tensors of shape `[1, 3, 224, 224]`, a physical pose and gripper tensor of shape `[1, 7]`, and a one-element instruction list.
 
 ```python
-from src.config import load_learner_config
-from src.agent.inference_agent import InferenceAgent
-from src.rounds import make_trainer, predict_chunk, save_episode
+from nsl_robot.config import load_learner_config
+from nsl_robot.agent.inference_agent import InferenceAgent
+from nsl_robot.rounds import make_trainer, predict_chunk, save_episode
 
 cfg = load_learner_config("awr", model="smolvla")
 agent = InferenceAgent(cfg)
@@ -230,7 +230,7 @@ SAC and PPO use only model decisions. PPO also requires the original sampling re
 To prepare JPEGs in advance or train from a saved round, use the same frozen policy and statistics as the collector.
 
 ```bash
-python -m src.tool.prepare_data --data-root data/rollouts/round-001
+python -m nsl_robot.tool.prepare_data --data-root data/rollouts/round-001
 python train.py awr --model smolvla --config local.yaml --round-id round-001 \
   --episodes data/rollouts/round-001 --output outputs/round-001.pt
 ```

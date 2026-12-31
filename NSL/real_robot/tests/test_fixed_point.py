@@ -5,7 +5,7 @@ import unittest
 
 import torch
 
-from src.inverse.fixed_point import infer_noise_target_batch_fixed_point_core
+from nsl_robot.inverse.fixed_point import infer_noise_target_batch_fixed_point_core
 
 
 class _LinearFlowAgent:

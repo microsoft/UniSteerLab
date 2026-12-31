@@ -6,8 +6,8 @@ import pytest
 import torch
 from safetensors.torch import save_file
 
-from src.model.OpenPi import openpi_loading
-from src.model.policy_config import resolve_policy_type
+from nsl_robot.model.OpenPi import openpi_loading
+from nsl_robot.model.policy_config import resolve_policy_type
 
 
 def test_release_backbones():
