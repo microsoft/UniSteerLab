@@ -178,7 +178,7 @@ def resolve_openpi_train_hparam_source(cfg: Any) -> str:
 def _load_training_checkpoint(
     policy: torch.nn.Module, checkpoint_path: str, *, device: str, family_name: str
 ) -> dict[str, Any]:
-    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
     state_dict = checkpoint.get("model", checkpoint)
     if not isinstance(state_dict, dict):
         raise TypeError(f"Invalid checkpoint payload at {checkpoint_path}")

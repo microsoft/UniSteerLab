@@ -316,7 +316,7 @@ class PPOTrainer:
         return str(path)
 
     def load_checkpoint(self, path):
-        payload = torch.load(path, map_location="cpu", weights_only=False)
+        payload = torch.load(path, map_location="cpu", weights_only=True)
         check_actor_policy_type(self.policy_type, payload)
         if payload.get("algorithm") != "nsl_ppo":
             raise ValueError("NSL-PPO requires a full NSL-PPO checkpoint")

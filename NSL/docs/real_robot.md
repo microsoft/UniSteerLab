@@ -46,6 +46,8 @@ All three models use a 32-dimensional noise sample repeated across the full 50-s
 
 For SmolVLA, supply a local LeRobot directory with `config.json` and `model.safetensors`, or a trusted native training `.pt` with `policy_config` and `model`. The adapter loads the full policy strictly and freezes its parameters. Supply the matching SmolVLM configuration and tokenizer assets through the checkpoint's `vlm_model_name` or a local override. Use absolute actions, two ordered RGB cameras (primary then wrist), and a policy trained for the robot's observation and action coordinates. Aloha conversion and RTC are unsupported.
 
+Use a dedicated, trusted checkpoint directory. In-process policy reloads accept only siblings of the configured checkpoint, without symlinks for the checkpoint, configuration or weights. To switch directories, restart with the new configuration. PyTorch loads use `weights_only=True`. Older AWR/SAC snapshots containing pickled NumPy replay or deques are incompatible; start a fresh run rather than disabling restricted loading.
+
 The [SmolVLA preset](../real_robot/configs/models/smolvla.yaml) is merged over the algorithm template. For custom paths, save an override such as `local.yaml` and pass `--config local.yaml` to the CLI and `config="local.yaml"` to `load_learner_config`. Overrides apply last.
 
 ```yaml

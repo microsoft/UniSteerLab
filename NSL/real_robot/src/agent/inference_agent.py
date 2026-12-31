@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any, Mapping
 
 import numpy as np
@@ -276,7 +277,16 @@ class InferenceAgent:
 
     def load_checkpoint(self, path: str, finetuning: bool = True) -> None:
         del finetuning
-        self.policy, _ = self.adapter.load_policy(path)
+        root = Path(self.cfg.inference_checkpoint_path).resolve().parent
+        candidate = Path(path)
+        if candidate.parent.resolve() != root or candidate.name in ("", ".."):
+            raise ValueError("Reload requires a sibling of the configured checkpoint")
+        checkpoint = root / candidate.name
+        if checkpoint.is_symlink() or any(
+            (checkpoint / name).is_symlink() for name in ("config.json", "model.safetensors")
+        ):
+            raise ValueError("Reload requires local checkpoint files, not symlinks")
+        self.policy, _ = self.adapter.load_policy(str(checkpoint))
         self.policy.requires_grad_(False).eval()
         self.adapter.configure_inference(self.policy, chunk_size=self.inference_chunk_size)
         logger.info(f"Reloaded original {self.policy_type} checkpoint: {path}")

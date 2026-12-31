@@ -124,11 +124,29 @@ class SACReplay:
         order = self.rng.permutation(batch_size)
         return [batch[i] for i in order], order < n_success
 
+    @staticmethod
+    def _map_episode(episode, convert):
+        # Keep NumPy arrays in replay, but only tensors and primitives on disk.
+        result = []
+        for step in episode:
+            item = dict(step, noise_action=convert(step["noise_action"]))
+            for key in ("observation", "next_observation"):
+                item[key] = {k: convert(v) for k, v in step[key].items()}
+            result.append(item)
+        return result
+
     def state_dict(self):
-        return {"episodes": self.episodes, "rng": self.rng.bit_generator.state}
+        episodes = {
+            label: [self._map_episode(ep, torch.from_numpy) for ep in eps]
+            for label, eps in self.episodes.items()
+        }
+        return {"episodes": episodes, "rng": self.rng.bit_generator.state}
 
     def load_state_dict(self, state):
-        self.episodes = copy.deepcopy(state["episodes"])
+        self.episodes = {
+            label: deque(self._map_episode(ep, lambda x: x.numpy().copy()) for ep in eps)
+            for label, eps in state["episodes"].items()
+        }
         self.sizes = {label: sum(map(len, eps)) for label, eps in self.episodes.items()}
         if any(self.sizes[label] > self.capacities[label] for label in self.sizes):
             raise ValueError("Saved SAC replay exceeds configured capacity")
@@ -318,7 +336,7 @@ class SACTrainer:
         return str(path)
 
     def load_checkpoint(self, path, *, strict=True):
-        payload = torch.load(path, map_location="cpu", weights_only=False)
+        payload = torch.load(path, map_location="cpu", weights_only=True)
         check_actor_policy_type(self.policy_type, payload)
         if payload.get("algorithm") != "nsl_sac":
             raise ValueError("NSL-SAC resume requires an NSL-SAC checkpoint")

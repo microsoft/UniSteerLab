@@ -55,7 +55,9 @@ def read_smolvla_config(path):
     if path.is_dir():
         metadata = json.loads((path / "config.json").read_text())
     elif path.is_file() and path.suffix == ".pt":
-        payload = torch.load(path, map_location="cpu", weights_only=False)
+        # Draccus preserves these two string enums in native policy configs.
+        with torch.serialization.safe_globals([FeatureType, NormalizationMode]):
+            payload = torch.load(path, map_location="cpu", weights_only=True)
         if not isinstance(payload, dict) or not {"model", "policy_config"} <= payload.keys():
             raise ValueError("SmolVLA trainer checkpoint must include model and policy_config")
         metadata = dict(payload["policy_config"])

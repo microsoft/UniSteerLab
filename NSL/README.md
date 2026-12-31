@@ -12,6 +12,8 @@
 
 Use Linux, Git and Python 3.12. Start each setup in a fresh shell at the repository root. Each environment has its own dependencies and local `src` package. Avoid adding project folders to `PYTHONPATH`.
 
+The LeRobot versions used here constrain Transformers to versions with [known advisories](https://github.com/advisories/GHSA-x9r9-c232-4q39). Use only reviewed local model, tokenizer and processor assets. After staging them, set `HF_HUB_OFFLINE=1` for training and inference. Do not use these environments to serve arbitrary models. Review dependency alerts before deployment; offline mode does not patch the dependencies.
+
 For simulation, follow the [LIBERO setup](docs/libero.md#install-and-check-the-learner) or [RoboTwin setup](docs/robotwin.md#install-and-check-the-learner).
 
 ### Real-robot learner on CPU

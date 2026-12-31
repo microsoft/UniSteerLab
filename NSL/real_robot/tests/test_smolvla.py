@@ -1,6 +1,7 @@
 """Exercise the robot API with small native LeRobot policies."""
 
 import json
+from pickle import UnpicklingError
 from types import SimpleNamespace
 
 import numpy as np
@@ -256,6 +257,15 @@ def test_padded_prefix_and_checkpoint_formats(checkpoint, tmp_path):
     )
     agent.load_checkpoint(str(native_pt))
     np.testing.assert_allclose(agent.build_dsrl_observation(**raw)["state"], actual)
+    with pytest.raises(ValueError, match="sibling"):
+        agent.load_checkpoint(str(tmp_path.parent / "other.pt"))
+    link = tmp_path / "link.pt"
+    link.symlink_to(native_pt)
+    with pytest.raises(ValueError, match="symlinks"):
+        agent.load_checkpoint(str(link))
+    torch.save({"unexpected": native_pt}, native_pt)
+    with pytest.raises(UnpicklingError):
+        agent.load_checkpoint(str(native_pt))
     with pytest.raises(ValueError, match="horizon_steps"):
         agent.adapter.configure_inference(agent.policy, chunk_size=2)
 

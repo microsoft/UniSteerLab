@@ -163,8 +163,8 @@ class AWRTransition:
 
     def state_dict(self) -> Dict[str, Any]:
         return {
-            "observation": self.observation,
-            "noise_action": self.noise_action,
+            "observation": {k: torch.from_numpy(v) for k, v in self.observation.items()},
+            "noise_action": torch.from_numpy(self.noise_action),
             "reward": float(self.reward),
             "returns": float(self.returns),
             "source": self.source,
@@ -472,7 +472,7 @@ class AWRTrainer:
 
     def _load_actor(self, checkpoint_path: str | Path) -> UnsquashedGaussianActor:
         path = Path(checkpoint_path).expanduser().resolve()
-        payload = torch.load(path, map_location="cpu", weights_only=False)
+        payload = torch.load(path, map_location="cpu", weights_only=True)
         for key in (
             "actor_distribution",
             "cfg",
@@ -770,7 +770,7 @@ class AWRTrainer:
 
     def load_checkpoint(self, path: str | Path) -> None:
         checkpoint_path = Path(path).expanduser().resolve()
-        payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+        payload = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
         check_actor_policy_type(self.policy_type, payload)
         if payload.get("algorithm") != "awr":
             raise ValueError(f"Not an AWR checkpoint: {checkpoint_path}")

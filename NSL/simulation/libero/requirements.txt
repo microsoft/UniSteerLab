@@ -1,11 +1,11 @@
 # Python 3.12, Linux. First follow the CMake bootstrap in docs/libero.md.
-torch==2.7.1
-torchvision==0.22.1
-torchcodec==0.3.0
+torch==2.10.0
+torchvision==0.25.0
+torchcodec==0.10.0
 lerobot[evaluation,smolvla,pi,libero]==0.6.1
 hf-libero==0.1.4
 transformers==5.5.4
-ray[default]==2.56.1
+ray[default]==2.61.0
 omegaconf==2.3.1
 numpy==2.2.6
 imageio[ffmpeg]

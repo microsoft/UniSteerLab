@@ -70,6 +70,8 @@ def test_online_round(name, tmp_path):
     assert result
     path = tmp_path / "updated.pt"
     trainer.save_checkpoint(path)
+    payload = torch.load(path, map_location="cpu", weights_only=True)
+    assert payload["update_step"] == trainer.update_step
     restored = make_trainer(cfg, path)
     assert restored.update_step == trainer.update_step
     for a, b in zip(restored.actor.parameters(), trainer.actor.parameters()):
@@ -78,6 +80,10 @@ def test_online_round(name, tmp_path):
         assert update_round(restored, "first", episodes)["duplicate_round"]
         with pytest.raises(ValueError):
             update_round(restored, "second", episodes)
+    else:
+        assert restored.replay_buffer.size == trainer.replay_buffer.size
+        update_round(restored, "second", episodes)
+        assert restored.update_step > trainer.update_step
 
 
 def test_ppo_accepts_earlier_joint_configs_and_rejects_mean():
