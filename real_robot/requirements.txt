@@ -3,7 +3,7 @@ lerobot[smolvla] @ git+https://github.com/huggingface/lerobot.git@c8ce413d738da1
 torch==2.10.0
 torchvision==0.25.0
 numpy==2.2.6
-transformers==5.5.4
+transformers==5.25.0
 safetensors==0.7.0
 omegaconf==2.3.0
 loguru==0.7.3
