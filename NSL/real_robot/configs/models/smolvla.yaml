@@ -1,0 +1,18 @@
+# Shared overrides for all three real-robot learners.
+policy_type: smolvla
+inference_checkpoint_path: assets/smolvla
+image_resolution: [224, 224]
+mixture:
+  vlm:
+    hidden_size: 960
+smolvla: {}  # Use the checkpoint's VLM and tokenizer unless vlm_model_name is set.
+dsrl:
+  state_dim: 967
+  noise_parameterization: repeat
+data:
+  finetune:
+    overwrite_stats: null
+    state_normalization_mode: MEAN_STD
+    action_normalization_mode: MEAN_STD
+    min_valid_action: 1
+    use_gripper_master: false

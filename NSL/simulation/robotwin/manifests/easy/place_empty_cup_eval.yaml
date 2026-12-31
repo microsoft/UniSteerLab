@@ -1,0 +1,550 @@
+schema_version: robotwin_multitask_manifest_v1
+split: eval
+difficulty: easy
+formal: true
+name: place_empty_cup_easy_eval
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000000
+  instruction: Slide the smooth blue cup for liquids onto the flat surface gray wooden
+    coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000002
+  instruction: Use an arm to place the cup with smooth plastic surface on the small
+    coaster with grain texture
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000003
+  instruction: Use the arm to position the rounded base blue cup on the light gray
+    streaked wooden coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000004
+  instruction: Use the arm to position the rounded base blue cup onto the light gray
+    round grainy coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000005
+  instruction: Slide the cup with smooth plastic surface onto the smooth round palm-sized
+    coaster with the arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000006
+  instruction: Slide the light blue plastic cup gently onto the grainy texture coaster
+    via the arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000007
+  instruction: Use the arm to slide the blue rounded-bottom cup onto the light gray
+    round grainy coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000008
+  instruction: Lift the cylindrical light blue cup up and drop it on the coaster with
+    circular shape.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000010
+  instruction: Lift the medium blue cylindrical cup and place it onto the wooden coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000011
+  instruction: Use an arm to drop the cup with smooth plastic surface on the small
+    coaster with grain texture.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000013
+  instruction: Drop the medium-sized plastic blue cup on top of the round coaster
+    with light streaks.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000014
+  instruction: Lift the plastic cup for drinks and stick it onto the smooth round
+    palm-sized coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000015
+  instruction: Use the arm to put the rounded base blue cup onto the round coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000016
+  instruction: Set the cup with smooth plastic surface carefully onto the light gray
+    round grainy coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000018
+  instruction: Drop the cup for holding liquids firmly on the flat round wooden coaster
+    using arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000019
+  instruction: Place the blue rounded-bottom cup on top of the round coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000020
+  instruction: Drop the rounded base blue cup on top of the round coaster with light
+    streaks.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000021
+  instruction: Set the cup with smooth plastic surface down on the round coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000022
+  instruction: Use the arm to position the cylindrical light blue cup onto the coaster
+    with circular shape.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000023
+  instruction: Use arm to place the plastic cup for drinks on the smooth round palm-sized
+    coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000024
+  instruction: Set the medium blue cylindrical cup on the coaster with circular shape
+    using the arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000025
+  instruction: Lift the blue rounded-bottom cup and stick it onto the round coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000026
+  instruction: Lift the cup with light blue color and place it over the round coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000028
+  instruction: Drop the plastic cup for drinks on top of the light gray streaked wooden
+    coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000029
+  instruction: Relocate the cylindrical light blue cup precisely onto the grainy texture
+    coaster with arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000030
+  instruction: Move the smooth blue drinking cup to the small coaster with grain texture
+    using the arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000031
+  instruction: Use the arm to set the medium blue cylindrical cup on the round coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000032
+  instruction: Lift the light blue plastic cup and stick it onto the smooth round
+    palm-sized coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000033
+  instruction: Stick the smooth blue drinking cup onto the small coaster with grain
+    texture carefully.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000034
+  instruction: Use the arm to position the blue rounded-bottom cup on the smooth round
+    palm-sized coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000035
+  instruction: Use the arm to position the medium-sized plastic blue cup onto the
+    flat round wooden coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000036
+  instruction: Stick the cup for holding liquids onto the round coaster using the
+    arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000037
+  instruction: Position the smooth blue cup for liquids on the grainy texture coaster
+    with the arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000038
+  instruction: Direct the cup with light blue color to the light gray streaked wooden
+    coaster and let it rest.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000041
+  instruction: Drop the medium blue cylindrical cup on top of the round coaster with
+    light streaks.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000043
+  instruction: Set the medium-sized plastic blue cup carefully onto the coaster with
+    circular shape
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000044
+  instruction: Using the arm, align the cylindrical light blue cup over the light
+    gray round grainy coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000045
+  instruction: Carefully place the plastic cup for drinks onto the wooden coaster
+    without arm
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000046
+  instruction: Grab the blue rounded-bottom cup and place it on the wooden coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000047
+  instruction: Slide the smooth blue drinking cup onto the small coaster with grain
+    texture
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000048
+  instruction: Use an arm to place the cup with smooth plastic surface on the smooth
+    round palm-sized coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000049
+  instruction: Grab the smooth blue cup for liquids and place it over the round coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000050
+  instruction: Position the cup with smooth plastic surface above and drop it on the
+    round coaster with light streaks
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000051
+  instruction: Using the arm, align the medium-sized plastic blue cup over the wooden
+    coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000052
+  instruction: Set the medium-sized plastic blue cup onto the small coaster with grain
+    texture using the arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000053
+  instruction: Set the light blue plastic cup securely on the small coaster with grain
+    texture using the arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000054
+  instruction: Using the arm, align the cylindrical light blue cup over the round
+    coaster
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000055
+  instruction: Use an arm to drop the cup with smooth plastic surface on the round
+    coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000056
+  instruction: Grab the blue rounded-bottom cup and place it on the light gray round
+    grainy coaster.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 1000057
+  instruction: Set the rounded base blue cup on the coaster made of smooth wood using
+    the arm.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: cdc3b979c7ee6303ef4a60052ce9b5cd0228c330ae547f6639bdb3e2e15475c7

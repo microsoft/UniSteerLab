@@ -1,0 +1,520 @@
+schema_version: robotwin_multitask_manifest_v1
+split: eval
+difficulty: hard
+formal: true
+name: place_phone_stand_hard_eval
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000000
+  instruction: Set the rectangular silver phone with rounded edges on the silver arm
+    phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000001
+  instruction: Set the phone with flat black screen on the dark green phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000002
+  instruction: Set the palm-sized phone with glossy finish on the adjustable phone
+    holder.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000003
+  instruction: Set the palm-sized phone with glossy finish on the L-shaped smooth
+    brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000004
+  instruction: Set the handheld phone with silver frame on the dark green phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000005
+  instruction: Set the phone with shiny black back on the silver arm phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000006
+  instruction: Set the rectangular phone on the L-shaped smooth brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000007
+  instruction: Set the phone with shiny black back on the silver arm phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000008
+  instruction: Set the rectangular phone on the adjustable phone holder.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000010
+  instruction: Set the modern phone on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000012
+  instruction: Set the smartphone with black display on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000013
+  instruction: Set the rectangular phone on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000016
+  instruction: Set the phone with rounded edges on the L-shaped smooth brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000017
+  instruction: Set the rectangular phone with curved edges on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000018
+  instruction: Set the rectangular phone on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000019
+  instruction: Set the rectangular phone on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000020
+  instruction: Set the rectangular silver phone with rounded edges on the angled brown
+    phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000021
+  instruction: Set the modern phone on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000022
+  instruction: Set the phone with rounded edges on the L-shaped smooth brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000025
+  instruction: Set the modern phone on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000026
+  instruction: Set the phone with rounded edges on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000028
+  instruction: Set the phone with flat black screen on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000029
+  instruction: Set the palm-sized phone with glossy finish on the silver arm phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000030
+  instruction: Set the smartphone with black display on the L-shaped smooth brown
+    phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000031
+  instruction: Set the rectangular phone on the dark green phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000034
+  instruction: Set the rectangular silver phone with rounded edges on the L-shaped
+    smooth brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000035
+  instruction: Set the rectangular silver phone with rounded edges on the adjustable
+    phone holder.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000036
+  instruction: Set the phone with shiny black back on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000038
+  instruction: Set the palm-sized phone with glossy finish on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000039
+  instruction: Set the phone with flat black screen on the silver arm phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000040
+  instruction: Set the phone with rounded edges on the L-shaped smooth brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000041
+  instruction: Set the palm-sized phone with glossy finish on the brown angled plastic
+    phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000042
+  instruction: Set the white-sided phone on the silver arm phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000043
+  instruction: Set the palm-sized phone with glossy finish on the angled brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000045
+  instruction: Set the smartphone with black display on the L-shaped smooth brown
+    phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000046
+  instruction: Set the rectangular phone with curved edges on the dark green phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000047
+  instruction: Set the rectangular phone with curved edges on the L-shaped smooth
+    brown phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000049
+  instruction: Set the handheld phone with silver frame on the adjustable phone holder.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000050
+  instruction: Set the handheld phone with silver frame on the dark green phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000051
+  instruction: Set the white-sided phone on the dark green phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000056
+  instruction: Set the phone with shiny black back on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000057
+  instruction: Set the phone with rounded edges on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000059
+  instruction: Set the phone with flat black screen on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000061
+  instruction: Set the rectangular phone on the silver arm phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000062
+  instruction: Set the phone with flat black screen on the silver arm phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000063
+  instruction: Set the phone with rounded edges on the adjustable phone holder.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000064
+  instruction: Set the white-sided phone on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000066
+  instruction: Set the rectangular silver phone with rounded edges on the adjustable
+    phone holder.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000071
+  instruction: Set the phone with flat black screen on the brown angled plastic phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000074
+  instruction: Set the rectangular phone with curved edges on the dark green phonestand.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: 965a962d5012e858ced733cb48cc4a24c599dd39f7d3ee2232748210f44cb5b2

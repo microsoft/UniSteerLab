@@ -1,0 +1,166 @@
+runner:
+  logger:
+    log_path: outputs/ppo
+    rollout_heartbeat_interval_chunks: 10
+    rollout_heartbeat_interval_seconds: 180.0
+  max_iters: null
+  only_eval: false
+  val_check_interval: null
+  save_interval: null
+  save_eval_video: false
+  save_rollout_video: false
+  num_execute_steps: 10
+  train_envs_per_device: null
+  eval_envs_per_device: 8
+  eval_video_base_dir: ${runner.logger.log_path}/video/eval
+  rollout_video_base_dir: ${runner.logger.log_path}/video/rollout
+  resume_dir: null
+  multitask_actor_learner:
+    enabled: true
+    data_pipeline: mixed_task_task_aware_split
+    algorithm: ppo
+    task_ids:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    num_initial_states: 50
+    scenarios_per_rank: 8
+    rollouts_per_scenario: 8
+    concurrent_scenarios_per_rank: 1
+    rollout_ranks: 8
+    epochs: 60
+    eval_interval_epochs: 1
+    save_interval_epochs: 1
+    seed: 42
+    noise_analysis:
+      enabled: true
+      actor_batch_size: 2048
+    resource_monitor:
+      enabled: false
+      sample_interval_sec: 15
+algorithm:
+  ppo_training_mode: split_replay
+  ppo_logprob_reduction: joint
+  train_env_steps_per_iter: 262144
+  eval_env_steps_per_iter: 256000
+  actor_update_ratio: 20.0
+  additional_value_update_ratio: 20.0
+  dsrl_minibatch_size: 2048
+  dsrl_replay_buffer_capacity_in_iters: 1.0
+  gamma: 0.99
+  gae_lambda: 0.95
+  dsrl_ppo_clip: 0.2
+  dsrl_max_log_ratio: 20.0
+  dsrl_entropy_coef: 0.01
+  dsrl_reference_kl_coef: 0.005
+  split_replay:
+    success_capacity_in_iters: 1.0
+    failure_capacity_in_iters: 1.0
+    success_sample_ratio: 0.5
+env:
+  train:
+    env_type: libero
+    task_suite_name: libero_10
+    auto_reset: false
+    max_steps_per_traj: 520
+    max_episode_steps: 520
+    use_fixed_reset_state_ids: false
+    use_ordered_reset_state_ids: false
+    specific_task_id: 0
+    use_rel_reward: true
+    reward_coef: 5.0
+    reset_gripper_open: true
+    is_eval: false
+    seed: 0
+    init_params:
+      camera_heights: 360
+      camera_widths: 360
+    video_cfg:
+      save_video: true
+      info_on_video: true
+      video_base_dir: ${runner.logger.log_path}/video/train
+  eval:
+    env_type: libero
+    task_suite_name: libero_10
+    auto_reset: true
+    max_steps_per_traj: 520
+    max_episode_steps: 520
+    use_fixed_reset_state_ids: false
+    use_ordered_reset_state_ids: false
+    specific_task_id: 0
+    use_rel_reward: true
+    reward_coef: 5.0
+    reset_gripper_open: true
+    is_eval: true
+    seed: 0
+    init_params:
+      camera_heights: 360
+      camera_widths: 360
+    video_cfg:
+      save_eval_video: false
+      video_base_dir: ${runner.logger.log_path}/video/eval
+actor:
+  seed: 42
+  model:
+    model_path: ???
+    model_type: smolvla
+    precision: bf16
+    action_dim: 7
+    num_action_chunks: 16
+    add_value_head: true
+    state_dim: 8
+    image_keys:
+    - image
+    - image2
+    main_image_env_key: main_images
+    wrist_image_env_key: wrist_images
+    dsrl_model_variant: smolvla_pooled_proprio
+    dsrl_actor_hidden_dims:
+    - 512
+    - 512
+    - 512
+    - 512
+    dsrl_actor_cnn_features:
+    - 32
+    - 32
+    - 32
+    - 32
+    dsrl_actor_cnn_strides:
+    - 3
+    - 2
+    - 2
+    - 2
+    dsrl_actor_pixel_latent_dim: 50
+    dsrl_actor_pixel_size: 224
+    dsrl_noise_dim: 1600
+    dsrl_noise_layout: repeat_single
+    dsrl_single_noise_dim: 32
+    dsrl_noise_repeat_horizon: 50
+    dsrl_noise_dct_modes: 4
+    dsrl_hidden_dim: 512
+    dsrl_actor_num_layers: 4
+    init_actor_logstd: 0.0
+    dsrl_value_num_layers: 4
+    dsrl_value_head_type: distributional
+    dsrl_value_v_min: 0.0
+    dsrl_value_v_max: 1.0
+    dsrl_value_n_bins: 16
+    policy_noise_eps: 1.0e-06
+    policy_noise_scale: 1.0
+    policy_noise_bias: 0.0
+  optim:
+    lr: 5.0e-06
+    dsrl_actor_lr: 1.0e-05
+    dsrl_value_lr: 2.0e-05
+    adam_beta1: 0.9
+    adam_beta2: 0.95
+    adam_eps: 1.0e-08
+    weight_decay: 0.01
+    clip_grad: 1.0

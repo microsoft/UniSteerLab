@@ -1,0 +1,555 @@
+schema_version: robotwin_multitask_manifest_v1
+split: eval
+difficulty: hard
+formal: true
+name: move_can_pot_hard_eval
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000000
+  instruction: Use the right arm to pick up the medium sauce can, move it near the
+    compact kitchenpot with lid-like surface
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000001
+  instruction: Pick up the sauce can with red lid and move it near the compact kitchenpot
+    with lid-like surface
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000002
+  instruction: Grab the medium sauce can with white label and place it beside the
+    teal blue cooking pot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000003
+  instruction: Use the right arm to pick up the medium sauce can and move it beside
+    the metal pot with curved handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000004
+  instruction: Use the left arm to pick up the sauce can, move it near the teal blue
+    cooking pot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000005
+  instruction: Pick up the smooth sauce can and move it near the kitchenpot for stovetop
+    boiling
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000006
+  instruction: Use the right arm to pick up the medium-size cylindrical sauce can
+    and move it beside the round black kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000007
+  instruction: Use the left arm to pick up the medium-size cylindrical sauce can,
+    move it near the teal blue cooking pot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000008
+  instruction: Use the right arm to pick up the medium sauce can and move it beside
+    the cylindrical kitchenpot for cooking
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000009
+  instruction: Grab the red can with white text and move it near the kitchenpot with
+    two side handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000010
+  instruction: Lift the medium-size cylindrical sauce can and set it beside the teal
+    blue cooking pot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000011
+  instruction: Use the left arm to pick up the brown sauce can with top lid, move
+    it near the medium kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000012
+  instruction: Use the left arm to pick up the yellow label on sauce can, move it
+    near the compact kitchenpot with lid-like surface
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000013
+  instruction: Pick up the metal body sauce can and move it near the gray kitchenpot
+    with rounded edges
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000014
+  instruction: Grab the red can with white text and place it beside the compact kitchenpot
+    with lid-like surface
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000016
+  instruction: Pick up the brown sauce can with top lid and set it beside the metal
+    pot with curved handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000017
+  instruction: Use the left arm to grab the red sauce can and place it by the blue
+    pot with cylindrical body and lid
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000018
+  instruction: Use the left arm to grab the sauce can with red lid and place it by
+    the blue kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000019
+  instruction: Lift the sauce can with round ridged lid and set it beside the round
+    black kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000020
+  instruction: Grab the sauce can and place it beside the blue kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000021
+  instruction: Pick up the sauce can with smooth surface and move it near the round
+    pot with blue top
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000022
+  instruction: Grab the sauce can with smooth surface and place it beside the teal
+    blue cooking pot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000024
+  instruction: Grab the medium-size cylindrical sauce can and place it near the compact
+    kitchenpot with lid-like surface
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000025
+  instruction: Grab the brown sauce can with top lid and move it near the kitchenpot
+    for cooking food
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000026
+  instruction: Use the left arm to pick up the red can with white text, move it near
+    the medium kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000027
+  instruction: Grab the smooth cylindrical sauce can and move it near the medium kitchenpot
+    with black handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000028
+  instruction: Pick up the red can with white text and set it beside the kitchenpot
+    with two side handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000029
+  instruction: Use the right arm to pick up the sauce can with red lid and move it
+    beside the kitchenpot for stovetop boiling
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000031
+  instruction: Grab the yellow label on sauce can and place it near the kitchenpot
+    for stovetop boiling
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000032
+  instruction: Grab the brown sauce can with top lid and place it near the round black
+    kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000033
+  instruction: Use the left arm to grab the yellow label on sauce can and place it
+    by the compact kitchenpot with lid-like surface
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000034
+  instruction: Use the right arm to pick up the smooth cylindrical sauce can, move
+    it near the shiny black kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000035
+  instruction: Lift the brown sauce can with top lid and set it beside the teal blue
+    cooking pot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000036
+  instruction: Use the right arm to pick up the metal body sauce can and move it beside
+    the blue kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000037
+  instruction: Pick up the medium sauce can and move it near the teal blue cooking
+    pot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000038
+  instruction: Grab the red can with white text and set it beside the medium kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000039
+  instruction: Use the left arm to pick up the sauce can with round ridged lid, move
+    it near the kitchenpot for cooking food
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000040
+  instruction: Grab the sauce can and move it near the kitchenpot for stovetop boiling
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000041
+  instruction: Grab the yellow label on sauce can and place it beside the rounded
+    cooking pot with two handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000042
+  instruction: Grab the smooth sauce can and set it beside the gray kitchenpot with
+    rounded edges
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000045
+  instruction: Pick up the medium sauce can and set it beside the blue kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000046
+  instruction: Lift the yellow label on sauce can and set it beside the dark gray
+    cooking kitchenpot
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000047
+  instruction: Grab the red can with white text and move it near the medium kitchenpot
+    with black handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000049
+  instruction: Use the left arm to pick up the smooth sauce can, move it near the
+    smooth gray pot with matte finish
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000050
+  instruction: Grab the medium sauce can with white label and place it near the kitchenpot
+    for stovetop boiling
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000051
+  instruction: Pick up the sauce can and set it beside the medium black kitchenpot
+    with lid
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000052
+  instruction: Pick up the sauce can with smooth surface and set it beside the rounded
+    cooking pot with two handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000053
+  instruction: Pick up the sauce can and set it beside the cylindrical kitchenpot
+    for cooking
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000054
+  instruction: Lift the metal body sauce can and set it beside the metal pot with
+    curved handles
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 12
+  task_name: move_can_pot
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 3000056
+  instruction: Pick up the sauce can with smooth surface and move it near the kitchenpot
+    with smooth matte body
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: 6a9adb26bf03f6e5241f2dcfae925d4783d8e6ee68870d47f549effafa1da3a2

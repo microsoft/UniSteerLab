@@ -1,0 +1,199 @@
+runner:
+  logger:
+    log_path: outputs/sac
+    experiment_name: nsl_sac
+  max_iters: 500
+  only_eval: false
+  val_check_interval: 0
+  save_interval: 20
+  save_eval_video: false
+  save_rollout_video: false
+  num_execute_steps: 10
+  train_envs_per_device: 1
+  eval_envs_per_device: 1
+  eval_video_base_dir: ${runner.logger.log_path}/video/eval
+  rollout_video_base_dir: ${runner.logger.log_path}/video/rollout
+  resume_dir: null
+  robotwin_multitask:
+    enabled: true
+    algorithm: sac
+    schedule: horizon_balanced
+    replay_mode: task_aware
+    advantage_normalization_mode: raw
+    train_manifest: ???
+    eval_manifest: ???
+    scenarios_per_rank: 8
+    concurrent_scenarios_per_rank: 1
+    rollouts_per_scenario: 8
+    concurrent_rollouts_per_scenario: 4
+    eval_scenarios_per_rank: 4
+    epochs: 30
+    eval_interval_epochs: 1
+    save_interval_epochs: 1
+    log_rollout_groups: true
+    seed: 42
+    noise_analysis:
+      enabled: true
+      actor_batch_size: 2048
+algorithm:
+  train_env_steps_per_iter: 36000
+  eval_env_steps_per_iter: 36000
+  actor_update_ratio: 20.0
+  additional_value_update_ratio: 20.0
+  dsrl_minibatch_size: 2048
+  dsrl_replay_buffer_capacity_in_iters: 1.2
+  gamma: 0.99
+  gae_lambda: 0.95
+  dsrl_ppo_clip: 0.2
+  dsrl_max_log_ratio: 20.0
+  dsrl_entropy_coef: 0.0
+  dsrl_sac_minibatch_size: 2048
+  dsrl_sac_utd_ratio: 80.0
+  dsrl_sac_replay_buffer_capacity_in_iters: 8.0
+  dsrl_sac_alpha: 0.006
+  dsrl_sac_entropy_tuning:
+    enabled: true
+    target_entropy: 0.5
+    alpha_type: softplus
+    optim:
+      lr: 0.0003
+      clip_grad: 10.0
+  dsrl_sac_split_replay:
+    enabled: true
+    success_capacity_in_iters: 8.0
+    failure_capacity_in_iters: 8.0
+    success_sample_ratio: 0.5
+  dsrl_sac_td_mc_auxiliary:
+    enabled: true
+    loss_weight: 0.5
+  dsrl_sac_target_tau: 0.005
+  dsrl_sac_value_no_entropy_backup: true
+  dsrl_sac_actor_update_interval: 2
+  dsrl_sac_recent_success_window: 200
+  dsrl_sac_noise_action_limit: 1.0
+  dsrl_sac_noise_action_limit_start_epoch: 0
+  dsrl_reference_kl_coef: 0.0
+  awr_loss_mode: success_label_active_mean
+  dsrl_sac_initial_rollout_bypass: true
+env:
+  train:
+    env_type: robotwin
+    backend_kind: ray
+    task_suite_name: robotwin_all50_multitask
+    auto_reset: false
+    max_steps_per_traj: 1700
+    max_episode_steps: 512
+    use_fixed_reset_state_ids: false
+    use_ordered_reset_state_ids: false
+    specific_task_id: -1
+    use_rel_reward: true
+    reward_coef: 5.0
+    reset_gripper_open: true
+    is_eval: false
+    seed: 0
+    init_params:
+      camera_heights: 256
+      camera_widths: 256
+    video_cfg:
+      save_video: true
+      info_on_video: true
+      video_base_dir: ${runner.logger.log_path}/video/train
+    task_name: ???
+    task_config: ???
+    runtime_eval_mode: false
+    is_test: true
+    robotwin_root: ???
+    planner_mode: full
+    reset_schedule: ???
+  eval:
+    env_type: robotwin
+    backend_kind: ray
+    task_suite_name: robotwin_all50_multitask
+    auto_reset: true
+    max_steps_per_traj: 1700
+    max_episode_steps: 512
+    use_fixed_reset_state_ids: false
+    use_ordered_reset_state_ids: false
+    specific_task_id: -1
+    use_rel_reward: true
+    reward_coef: 5.0
+    reset_gripper_open: true
+    is_eval: true
+    seed: 0
+    init_params:
+      camera_heights: 256
+      camera_widths: 256
+    video_cfg:
+      save_eval_video: false
+      video_base_dir: ${runner.logger.log_path}/video/eval
+    task_name: ???
+    task_config: ???
+    runtime_eval_mode: true
+    is_test: true
+    robotwin_root: ???
+    planner_mode: full
+    reset_schedule: ???
+actor:
+  seed: 42
+  model:
+    model_path: ???
+    model_type: smolvla
+    precision: bf16
+    is_lora: false
+    action_dim: 14
+    num_action_chunks: 50
+    add_value_head: false
+    state_dim: 14
+    image_keys:
+    - cam_high
+    - cam_left_wrist
+    - cam_right_wrist
+    main_image_env_key: null
+    wrist_image_env_key: null
+    dsrl_model_variant: smolvla_pooled_proprio
+    dsrl_actor_hidden_dims:
+    - 512
+    - 512
+    - 512
+    - 512
+    dsrl_actor_cnn_features:
+    - 32
+    - 32
+    - 32
+    - 32
+    dsrl_actor_cnn_strides:
+    - 3
+    - 2
+    - 2
+    - 2
+    dsrl_actor_pixel_latent_dim: 50
+    dsrl_actor_pixel_size: 224
+    dsrl_noise_dim: 1600
+    dsrl_noise_layout: repeat_single
+    dsrl_single_noise_dim: 32
+    dsrl_noise_repeat_horizon: 50
+    dsrl_hidden_dim: 512
+    dsrl_actor_num_layers: 4
+    dsrl_sac_critic_num_layers: 4
+    dsrl_sac_critic_layer_norm: true
+    init_actor_logstd: -0.4
+    dsrl_value_num_layers: 4
+    dsrl_value_head_type: distributional
+    dsrl_value_v_min: 0.0
+    dsrl_value_v_max: 1.0
+    dsrl_value_n_bins: 16
+    freeze_actor_logstd: false
+    policy_noise_eps: 1.0e-06
+    policy_noise_scale: 1.0
+    policy_noise_bias: 0.0
+  optim:
+    lr: 5.0e-06
+    dsrl_actor_lr: 1.0e-05
+    dsrl_value_lr: 2.0e-05
+    dsrl_sac_actor_lr: 1.0e-05
+    dsrl_sac_critic_lr: 2.0e-05
+    adam_beta1: 0.9
+    adam_beta2: 0.95
+    adam_eps: 1.0e-08
+    weight_decay: 0.01
+    clip_grad: 1.0

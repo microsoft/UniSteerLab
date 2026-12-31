@@ -3,14 +3,18 @@
 A research framework for reinforcement learning with vision-language-action
 (VLA) models, including UniSteer and noise-space learning methods.
 
-This source snapshot is based on RoboRL `dev` at
+See [Noise Space Learning (NSL)](NSL/README.md) for standalone LIBERO-10,
+RoboTwin and real-robot training. NSL has separate Python environments and
+is covered by its own [Apache-2.0 license](NSL/LICENSE) and
+[third-party notices](NSL/THIRD_PARTY_NOTICES.md).
+
+The original real-robot snapshot is based on RoboRL `dev` at
 `74eb0ec440bad85e6cf0e770c70289782d4d42e9`. It contains the real-robot
 training and inference implementations available in that branch. It does
 not include model weights, datasets, internal job submissions, experiment
-logs, or source-repository Git history. Standalone LIBERO/RoboTwin
-integration is not included in this snapshot.
+logs, or source-repository Git history.
 
-## Setup
+## Setup for the original real-robot snapshot
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
 
@@ -174,6 +178,15 @@ compliance approval or revoke any credential previously committed upstream.
 Third-party models, libraries, and data retain their own licenses.
 
 ## Validation
+
+Check the NSL source distribution without installing training dependencies:
+
+```bash
+python3.12 -m unittest discover -s NSL/tests
+```
+
+Run each NSL learner's tests separately as described in its guide. For the
+original real-robot snapshot, run:
 
 ```bash
 uv run pytest -q tests/test_checkpoint_security.py tests/test_restricted_checkpoints.py tests/test_training_checkpoint_security.py

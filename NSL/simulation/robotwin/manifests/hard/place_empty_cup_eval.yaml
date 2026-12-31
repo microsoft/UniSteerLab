@@ -1,0 +1,530 @@
+schema_version: robotwin_multitask_manifest_v1
+split: eval
+difficulty: hard
+formal: true
+name: place_empty_cup_hard_eval
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000000
+  instruction: Place the small smooth cup carefully onto the small drink-protecting
+    wooden coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000004
+  instruction: Set the small smooth cup on top of the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000005
+  instruction: Place the blue cup onto the disc-shaped light gray coaster gently.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000006
+  instruction: Place the handheld round blue cup on top of the small drink-protecting
+    wooden coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000007
+  instruction: Place the handheld round blue cup carefully onto the disc-shaped light
+    gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000009
+  instruction: Place the blue cup onto the disc-shaped light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000010
+  instruction: Place the handheld round blue cup on top of the small drink-protecting
+    wooden coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000011
+  instruction: Set the handheld round blue cup down on the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000012
+  instruction: Place the handheld round blue cup onto the small drink-protecting wooden
+    coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000013
+  instruction: Place the small smooth cup onto the disc-shaped light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000014
+  instruction: Place the blue cup onto the light gray coaster gently.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000015
+  instruction: Place the blue cup carefully onto the small drink-protecting wooden
+    coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000016
+  instruction: Set the handheld round blue cup on top of the disc-shaped light gray
+    coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000017
+  instruction: Place the handheld round blue cup onto the disc-shaped light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000018
+  instruction: Set the handheld round blue cup down on the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000019
+  instruction: Set the handheld round blue cup on top of the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000020
+  instruction: Place the blue cup carefully onto the disc-shaped light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000021
+  instruction: Use arm to set the small smooth cup on the disc-shaped light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000022
+  instruction: Place the blue cup onto the disc-shaped light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000023
+  instruction: Set the small smooth cup on top of the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000024
+  instruction: Use arm to set the handheld round blue cup on the light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000025
+  instruction: Place the small smooth cup onto the small drink-protecting wooden coaster
+    gently.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000026
+  instruction: Place the blue cup carefully onto the small drink-protecting wooden
+    coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000027
+  instruction: Place the small smooth cup onto the disc-shaped light gray coaster
+    gently.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000029
+  instruction: Set the small smooth cup on top of the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000031
+  instruction: Place the handheld round blue cup carefully onto the light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000033
+  instruction: Set the handheld round blue cup on top of the disc-shaped light gray
+    coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000034
+  instruction: Use arm to set the handheld round blue cup on the light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000035
+  instruction: Set the small smooth cup on top of the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000036
+  instruction: Use arm to set the blue cup on the disc-shaped light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000038
+  instruction: Pick the small smooth cup and position it on the small drink-protecting
+    wooden coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000039
+  instruction: Set the blue cup down on the disc-shaped light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000040
+  instruction: Place the blue cup onto the small drink-protecting wooden coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000041
+  instruction: Set the blue cup down on the disc-shaped light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000042
+  instruction: Use arm to set the blue cup on the light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000043
+  instruction: Place the blue cup onto the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000044
+  instruction: Set the handheld round blue cup down on the disc-shaped light gray
+    coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000046
+  instruction: Set the small smooth cup on top of the small drink-protecting wooden
+    coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000047
+  instruction: Set the handheld round blue cup down on the disc-shaped light gray
+    coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000048
+  instruction: Pick the handheld round blue cup and position it on the small drink-protecting
+    wooden coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000049
+  instruction: Place the small smooth cup onto the small drink-protecting wooden coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000050
+  instruction: Place the handheld round blue cup carefully onto the small drink-protecting
+    wooden coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000051
+  instruction: Place the small smooth cup onto the small drink-protecting wooden coaster
+    gently.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000052
+  instruction: Set the handheld round blue cup on top of the light gray coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000053
+  instruction: Place the small smooth cup carefully onto the small drink-protecting
+    wooden coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000054
+  instruction: Set the blue cup on top of the small drink-protecting wooden coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000056
+  instruction: Use arm to set the small smooth cup on the small drink-protecting wooden
+    coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000057
+  instruction: Set the blue cup down on the small drink-protecting wooden coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000058
+  instruction: Set the small smooth cup on top of the small drink-protecting wooden
+    coaster.
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 29
+  task_name: place_empty_cup
+  task_config: demo_randomized
+  runtime_eval_mode: true
+  horizon: 500
+  seed: 3000059
+  instruction: Place the small smooth cup onto the disc-shaped light gray coaster
+  instruction_split: unseen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: b4b9254992a993c5d6d9163ede4232559ccc88413a2720a978152f00e5efcd32

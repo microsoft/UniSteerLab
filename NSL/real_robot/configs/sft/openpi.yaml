@@ -1,0 +1,23 @@
+openpi_tokenizer_path: assets/tokenizer
+openpi_train_hparam_source: config
+action_lr: 5.0e-5
+action_weight_decay: 0.0
+max_grad_norm: 1.0
+action_lr_scheduler:
+  warmup_steps: 200
+  first_cycle_steps: 10000000
+  min_lr: 1.0e-8
+global_batch_size: 64
+per_device_batch_size: 1
+max_updates_total: 200000
+log_freq: 16
+save_model_freq: 500
+save_optimizer_freq: 2000
+data:
+  finetune:
+    overwrite_stats: piper_stack
+    state_normalization_mode: QUANTILES
+    action_normalization_mode: QUANTILES
+    min_valid_action: 2
+    use_gripper_master: true
+    use_img_aug: true

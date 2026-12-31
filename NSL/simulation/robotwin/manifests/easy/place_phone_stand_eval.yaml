@@ -1,0 +1,525 @@
+schema_version: robotwin_multitask_manifest_v1
+split: eval
+difficulty: easy
+formal: true
+name: place_phone_stand_easy_eval
+metadata:
+  requested_episodes_per_task: 50
+episodes:
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000001
+  instruction: Move the glass-front black phone onto the phonestand for holding phones.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000003
+  instruction: Carry the phone with smooth glossy screen to the small plastic phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000004
+  instruction: Lift the sleek black phone onto the compact phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000005
+  instruction: Move the glass-front black phone onto the metal adjustable phone clamp.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000006
+  instruction: Take the thin phone with smooth texture to the smooth brown phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000007
+  instruction: Put the sleek black-faced smartphone atop the green plastic holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000008
+  instruction: Take the metal and glass black phone to the smooth brown phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000009
+  instruction: Put the glass and metal smartphone atop the phonestand for holding
+    phones.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000012
+  instruction: Take the slim palm-sized phone to the phonestand for holding phones.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000013
+  instruction: Take the black shiny rectangle phone to the small green and silver
+    stand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000015
+  instruction: Lift the compact phone with shiny texture onto the small plastic phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000016
+  instruction: Take the silver phone with black screen to the phonestand with curved
+    edges.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000017
+  instruction: Take the metallic phone with glass screen front to the compact adjustable
+    phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000019
+  instruction: Lift the black and white phone onto the flat base phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000020
+  instruction: Put the sleek rectangular phone atop the phonestand with smooth texture.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000022
+  instruction: Move the metal and glass black phone onto the phonestand with curved
+    edges.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000024
+  instruction: Put the compact phone atop the light brown phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000025
+  instruction: Lift the palm-sized black and white phone onto the smooth brown phone
+    holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000026
+  instruction: Take the slim palm-sized phone to the phonestand with green hooks.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000027
+  instruction: Carry the phone featuring glass and silver frame to the phonestand
+    with silver bar.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000028
+  instruction: Move the silver phone with black screen onto the dark green holder
+    with clamp.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000031
+  instruction: Move the glass-faced phone onto the flat base phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000032
+  instruction: Lift the phone with digital display onto the smooth brown phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000034
+  instruction: Move the glass and metal smartphone onto the angled green phone support.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000035
+  instruction: Lift the sleek black phone onto the phonestand for holding phones.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000036
+  instruction: Put the phone for calls and apps atop the small plastic phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000038
+  instruction: Lift the phone with smooth back panel onto the compact phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000040
+  instruction: Put the phone with glass front and back atop the small plastic phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000042
+  instruction: Lift the black and white phone onto the smooth brown phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000043
+  instruction: Take the phone with smooth glass front to the small plastic phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000044
+  instruction: Carry the smooth-screen phone to the angled green phone support.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000045
+  instruction: Put the phone with touchscreen atop the green plastic holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000046
+  instruction: Put the multi-camera black phone atop the small plastic phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000047
+  instruction: Lift the metallic phone with glass screen front onto the green plastic
+    holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000048
+  instruction: Take the glass-faced phone to the compact plastic phonestand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000051
+  instruction: Move the glass and metal smartphone onto the curved phonestand with
+    phone slot.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000052
+  instruction: Lift the metal and glass black phone onto the phonestand for holding
+    phones.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000053
+  instruction: Lift the lightweight phone onto the metal adjustable phone clamp.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000055
+  instruction: Put the smooth black phone atop the green phone rack.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000056
+  instruction: Take the phone with smooth back panel to the small green and silver
+    stand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000057
+  instruction: Put the silver phone atop the smooth brown phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000059
+  instruction: Move the metallic phone with glass screen front onto the angled holder
+    for phones.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000062
+  instruction: Take the glass and metal smartphone to the angled green phone support.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000064
+  instruction: Lift the metallic phone with glass screen front onto the small green
+    and silver stand.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000065
+  instruction: Take the thin metallic phone to the curved phonestand with phone slot.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000066
+  instruction: Move the compact rectangular phone onto the phonestand with smooth
+    texture.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000068
+  instruction: Take the phone with metallic body to the phonestand with silver bar.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000069
+  instruction: Put the phone featuring glass and silver frame atop the compact adjustable
+    phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000070
+  instruction: Carry the flat phone to the phonestand with green hooks.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+- task_id: 35
+  task_name: place_phone_stand
+  task_config: demo_clean
+  runtime_eval_mode: true
+  horizon: 400
+  seed: 1000072
+  instruction: Put the black shiny rectangle phone atop the smooth brown phone holder.
+  instruction_split: seen
+  expert_plan_success: true
+  expert_task_success: true
+manifest_sha256: 9e233074841c4d740ec9271bcb2631b9a4e1e1ab6a433e8cf24d54107c945aed

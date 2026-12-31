@@ -1,0 +1,27 @@
+seed: 42
+mode: offline
+train_vlm: true
+freeze_vision_encoder: false
+use_amp: true
+use_bf16: true
+model_parameter_dtype: float32
+horizon_steps: 50
+action_dim: 7
+proprio_dim: 7
+use_wrist: true
+image_resolution: [224, 224]
+num_inference_steps: 10
+log_freq: 20
+save_model_freq: 1000
+num_workers: 4
+data:
+  finetune:
+    proprio_type: poseulerg
+    action_type: poseulerg
+    wrist_key: wrist
+    image_key: primary
+    state_hist_size: 1
+    min_valid_state: 1
+    decision_stride: 1
+    force_regenerate_meta: false
+    plot_hist: false
